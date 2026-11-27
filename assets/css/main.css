@@ -112,6 +112,11 @@
 		max-width: 100%;
 	}
 
+	/* The hidden attribute must win over the display values set below. */
+	[hidden] {
+		display: none !important;
+	}
+
 	:focus-visible {
 		outline: 2px solid var(--accent-deep);
 		outline-offset: 3px;
@@ -571,11 +576,108 @@
 			font-size: 1.75rem;
 		}
 
-	.cat-nav {
+	/* Two rows of pills under the heading: venues (filter buttons) and research areas (jump links). */
+	.venue-nav, .cat-nav {
 		display: flex;
 		flex-wrap: wrap;
+		align-items: center;
 		gap: 8px;
 	}
+
+	.venue-nav {
+		margin-bottom: 12px;
+	}
+
+		.row-label {
+			min-width: 58px;
+			color: var(--muted);
+			font-size: 0.8rem;
+			font-weight: 600;
+			letter-spacing: 0.07em;
+			text-transform: uppercase;
+		}
+
+	/* Looks like the venue badge on a paper; pressing one shows only that venue's papers. */
+	.venue-btn {
+		-webkit-appearance: none;
+		appearance: none;
+		padding: 0.22em 0.95em;
+		border: 1px solid var(--accent-deep);
+		border-radius: 999px;
+		background: var(--accent-deep);
+		color: #ffffff;
+		font: inherit;
+		font-size: 0.82rem;
+		font-weight: 600;
+		letter-spacing: 0.02em;
+		line-height: 1.6;
+		cursor: pointer;
+		transition: background-color .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease, transform .2s ease;
+	}
+
+		.venue-btn:hover {
+			border-color: #476a80;
+			background: #476a80;
+			transform: translateY(-1px);
+		}
+
+		/* While a venue is selected, the other buttons step back. */
+		.venue-nav.is-filtering .venue-btn {
+			border-color: var(--accent-line);
+			background: #ffffff;
+			color: var(--accent-deep);
+		}
+
+			.venue-nav.is-filtering .venue-btn:hover {
+				border-color: var(--accent);
+				background: var(--accent-soft);
+			}
+
+		.venue-nav.is-filtering .venue-btn[aria-pressed="true"] {
+			border-color: var(--accent-deep);
+			background: var(--accent-deep);
+			color: #ffffff;
+			box-shadow: 0 0 0 3px var(--accent-line);
+		}
+
+		/* Without JavaScript the buttons cannot filter, so they are just a list of venues. */
+		.no-js .venue-btn {
+			pointer-events: none;
+		}
+
+	.venue-status {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 6px 12px;
+		margin-bottom: 12px;
+		padding: 8px 14px;
+		border: 1px solid var(--accent-line);
+		border-radius: var(--radius);
+		background: var(--accent-soft);
+		color: var(--ink);
+		font-size: 0.92rem;
+	}
+
+		.venue-clear {
+			-webkit-appearance: none;
+			appearance: none;
+			margin-left: auto;
+			padding: 0;
+			border: 0;
+			background: none;
+			color: var(--accent-deep);
+			font: inherit;
+			font-weight: 600;
+			text-decoration: underline;
+			text-decoration-color: var(--accent-line);
+			text-underline-offset: 3px;
+			cursor: pointer;
+		}
+
+			.venue-clear:hover {
+				color: var(--ink);
+			}
 
 	.chip {
 		display: inline-flex;
@@ -660,7 +762,7 @@
 		border-bottom: 1px solid var(--line);
 	}
 
-		.pub:last-child {
+		.pub:last-child, .pub--last {
 			padding-bottom: 0;
 			border-bottom: 0;
 		}
@@ -1321,7 +1423,7 @@
 
 	@media print {
 
-		body::before, .nav, .hero-photo-cta, .calendly, .cat-nav, .albums, .place-close {
+		body::before, .nav, .hero-photo-cta, .calendly, .cat-nav, .venue-nav, .venue-status, .albums, .place-close {
 			display: none !important;
 		}
 

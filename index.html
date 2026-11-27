@@ -148,7 +148,27 @@
 								<a class="text-link" href="https://scholar.google.com/citations?hl=en&amp;user=YFJJxpQAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" target="_blank" rel="noopener">Google Scholar <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
 							</div>
 
+							<!--
+								Venue buttons: each one filters the list to the papers whose venue badge starts with
+								its data-venue (so "NeurIPS" matches a "NeurIPS 2025" badge). Workshop badges, written
+								"WORKSHOP @ VENUE YEAR", never match a venue button; a button with data-venue="@" would
+								list them, but there is none at the moment. Add a button for a new venue.
+							-->
+							<div class="venue-nav" role="group" aria-label="Filter publications by venue">
+								<span class="row-label">Venues</span>
+								<button type="button" class="venue-btn" data-venue="NeurIPS">NeurIPS</button>
+								<button type="button" class="venue-btn" data-venue="ICML">ICML</button>
+								<button type="button" class="venue-btn" data-venue="ICLR">ICLR</button>
+								<button type="button" class="venue-btn" data-venue="ACL">ACL</button>
+								<button type="button" class="venue-btn" data-venue="NAACL">NAACL</button>
+								<button type="button" class="venue-btn" data-venue="COLM">COLM</button>
+								<button type="button" class="venue-btn" data-venue="CHI">CHI</button>
+								<button type="button" class="venue-btn" data-venue="Nature">Nature</button>
+							</div>
+							<p class="venue-status" id="venue-status" aria-live="polite" hidden></p>
+
 							<nav class="cat-nav" aria-label="Research areas">
+								<span class="row-label">Areas</span>
 								<a class="chip" href="#data-mixture">Data Mixture Optimization <span class="chip-count">4</span></a>
 								<a class="chip" href="#data-selection">Data Selection, Attribution &amp; Curriculum <span class="chip-count">4</span></a>
 								<a class="chip" href="#training-dynamics">Optimization &amp; Training Dynamics <span class="chip-count">5</span></a>

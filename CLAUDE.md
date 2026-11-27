@@ -39,6 +39,7 @@ Copy an `<li class="pub">` block into the right `<section class="cat">` in `inde
 - Venue badges: `badge--venue` (accepted), `badge--pre` (preprint / in submission), `badge--award` (awards)
 - With a figure: `<a class="pub-thumb" href="..."><img src="images/pubs/..." alt="" loading="lazy"></a>`
 - Without one: `<a class="pub-thumb pub-thumb--ph" href="...">Short name</a>` renders a placeholder tile
+- Venue buttons (`.venue-nav`, under the Publications heading) filter the list in `main.js` by matching each button's `data-venue` against the start of a paper's `badge--venue` text ("NeurIPS" matches "NeurIPS 2025"). Workshop badges, written "WORKSHOP @ VENUE YEAR", never match a venue button; a button with `data-venue="@"` would list them, but there is none (removed on request). Add a button when a paper appears at a new venue.
 
 ### Update the CV
 Put the new PDF in `assets/cv/` and update the `href` and the "CV (Mon. YYYY)" label on the home panel button.
