@@ -1,0 +1,29 @@
+---
+layout: blog
+title: Blog
+description: "Notes and reading notes on machine learning research by Olivia Simin Fan."
+---
+<header class="panel-head">
+	<h1>Blog <span aria-hidden="true">📝</span></h1>
+</header>
+
+{%- if site.posts.size > 0 %}
+<ul class="posts">
+	{%- for post in site.posts %}
+	<li>
+		<a class="post" href="{{ post.url | relative_url }}">
+			<time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %Y" }}</time>
+			<span class="post-title">{{ post.title | escape }}</span>
+			{%- if post.summary %}
+			<span class="post-sub">{{ post.summary | escape }}</span>
+			{%- endif %}
+			<i class="fas fa-arrow-right" aria-hidden="true"></i>
+		</a>
+	</li>
+	{%- endfor %}
+</ul>
+{%- else %}
+<p>No posts yet.</p>
+{%- endif %}
+
+<p class="panel-foot"><a class="text-link" href="{{ '/blog/feed.xml' | relative_url }}"><i class="fas fa-rss" aria-hidden="true"></i>RSS feed</a></p>

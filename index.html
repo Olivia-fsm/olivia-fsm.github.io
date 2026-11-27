@@ -7,7 +7,9 @@
 	markup, styles and script were rewritten in the Nov. 2026 redesign.
 
 	Editing guide
-	- Panels: each <article class="panel"> below is one tab (home, work, blog, photography, contact).
+	- Panels: each <article class="panel"> below is one tab (home, work, photography, contact).
+	- Blog: not in this file. Posts are Markdown files in _posts/, published under blog/ (see _config.yml).
+	  The nav is repeated in _layouts/blog.html: change both when a tab is added or renamed.
 	- Publications: copy a <li class="pub"> block inside the matching <section class="cat">.
 	  Use <span class="badge badge--venue"> for accepted venues, badge--pre for preprints /
 	  in-submission work, badge--award for awards. Update the count in the matching chip.
@@ -40,7 +42,7 @@
 				<nav class="nav" aria-label="Main">
 					<a href="#home" class="nav-link"><i class="fas fa-home" aria-hidden="true"></i><span>Home</span></a>
 					<a href="#work" class="nav-link"><i class="fas fa-flask" aria-hidden="true"></i><span>Research</span></a>
-					<a href="#blog" class="nav-link"><i class="fas fa-blog" aria-hidden="true"></i><span>Blog</span></a>
+					<a href="blog/" class="nav-link"><i class="fas fa-blog" aria-hidden="true"></i><span>Blog</span></a>
 					<a href="#photography" class="nav-link"><i class="fas fa-camera" aria-hidden="true"></i><span>Photos</span></a>
 					<a href="#contact" class="nav-link"><i class="fas fa-envelope" aria-hidden="true"></i><span>Contact</span></a>
 					<a href="https://twitter.com/Olivia61368522" class="nav-link nav-link--ext" target="_blank" rel="noopener" aria-label="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i><span>Twitter</span></a>
@@ -77,7 +79,7 @@
 
 									<div class="actions">
 										<a class="btn btn--primary" href="assets/cv/SiminFan_CV_202612.pdf" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i>CV (Dec. 2026)</a>
-										<a class="btn" href="https://medium.com/@oliviaaa_36615" target="_blank" rel="noopener"><i class="fab fa-medium" aria-hidden="true"></i>Blogs</a>
+										<a class="btn" href="blog/"><i class="fas fa-blog" aria-hidden="true"></i>Blogs</a>
 										<a class="btn" href="#photography"><i class="fas fa-camera-retro" aria-hidden="true"></i>Photography</a>
 									</div>
 
@@ -88,7 +90,7 @@
 											<li><a href="https://github.com/Olivia-fsm" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a></li>
 											<li><a href="https://twitter.com/Olivia61368522" target="_blank" rel="noopener" aria-label="Twitter" title="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a></li>
 										</ul>
-										<p class="signoff">Wish you a nice day! :)</p>
+										<p class="signoff">Wish you a nice day! <span aria-hidden="true">🐇</span></p>
 									</div>
 								</div>
 
@@ -406,24 +408,6 @@
 									</li>
 								</ul>
 							</section>
-						</article>
-
-					<!-- Blog -->
-						<article id="blog" class="panel" data-title="Blog · Olivia Simin Fan">
-							<header class="panel-head">
-								<h2>Blog <span aria-hidden="true">📝</span></h2>
-							</header>
-							<ul class="posts">
-								<li>
-									<a class="post" href="https://medium.com/@oliviaaa_36615/olivia-reading-notes-decision-transformer-reinforcement-learning-via-sequence-modeling-8db579a53fdd" target="_blank" rel="noopener">
-										<time datetime="2022-02">February 2022</time>
-										<span class="post-title">Decision Transformer: Reinforcement Learning via Sequence Modeling</span>
-										<span class="post-sub">Reading notes on how transformers can revolutionize reinforcement learning</span>
-										<i class="fas fa-arrow-right" aria-hidden="true"></i>
-									</a>
-								</li>
-							</ul>
-							<p class="panel-foot"><a class="btn" href="https://medium.com/@oliviaaa_36615" target="_blank" rel="noopener"><i class="fab fa-medium" aria-hidden="true"></i>All posts on Medium</a></p>
 						</article>
 
 					<!-- Photography -->

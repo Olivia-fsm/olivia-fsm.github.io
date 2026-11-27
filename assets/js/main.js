@@ -2,7 +2,8 @@
 	Olivia's WonderLand - page behaviour (no dependencies).
 
 	- Turns the <article class="panel"> blocks into tabs driven by the URL hash,
-	  so #home, #work, #blog, #photography and #contact are shareable links.
+	  so #home, #work, #photography and #contact are shareable links. The blog is
+	  a separate set of pages under blog/ (built from _posts/) and does not use this file.
 	- A hash that points inside a panel (e.g. #data-mixture, #pub-doge) opens that panel
 	  and scrolls to the element.
 	- Photo albums are folded by CSS (:target); this script only marks the open
@@ -62,8 +63,16 @@
 	// Show the panel for a hash.
 		function show(hash, isInitial) {
 
-			var r = resolve(hash),
-				changed = !r.panel.classList.contains('is-active');
+			var r, changed;
+
+			// The blog used to be a panel here; old links to #blog go to its own page.
+				if (hash === '#blog') {
+					window.location.replace('blog/');
+					return;
+				}
+
+			r = resolve(hash);
+			changed = !r.panel.classList.contains('is-active');
 
 			panels.forEach(function(panel) {
 				panel.classList.toggle('is-active', panel === r.panel);

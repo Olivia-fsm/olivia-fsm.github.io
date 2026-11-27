@@ -1,0 +1,37 @@
+# Blog settings.
+#
+# GitHub Pages builds this repository with Jekyll on every push. Jekyll only transforms files
+# that begin with a "---" block: the posts in _posts/, blog/index.html and the layouts they use
+# (_layouts/). Every other file (index.html, assets, images) is published exactly as it is.
+
+title: "Olivia's WonderLand"
+author: "Olivia Simin Fan"
+description: "Notes on machine learning research by Olivia Simin Fan."
+url: "https://olivia-fsm.github.io"
+baseurl: ""
+
+# A post is published at /blog/<name>/, where <name> is the part of its file name after the
+# date: _posts/2022-02-21-decision-transformer.md -> /blog/decision-transformer/
+permalink: /blog/:title/
+
+# Dates are read in Swiss time. A post dated in the future is not published until that day.
+timezone: Europe/Zurich
+
+# Posts use the "post" layout unless their own "---" block says otherwise.
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+
+# Working notes that are not part of the site. (Jekyll would otherwise try to turn this file
+# into a page, and trip over the template syntax it describes.)
+exclude:
+  - CLAUDE.md
+
+# Feed of the posts for RSS readers, at /blog/feed.xml.
+plugins:
+  - jekyll-feed
+feed:
+  path: /blog/feed.xml

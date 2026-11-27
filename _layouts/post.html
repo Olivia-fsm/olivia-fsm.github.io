@@ -1,0 +1,54 @@
+---
+layout: blog
+---
+<p class="post-back"><a class="text-link text-link--back" href="{{ '/blog/' | relative_url }}"><i class="fas fa-arrow-left" aria-hidden="true"></i>All posts</a></p>
+
+<header class="post-head">
+	<h1>{{ page.title | escape }}</h1>
+	{%- assign words = content | strip_html | number_of_words %}
+	{%- assign minutes = words | plus: 199 | divided_by: 200 %}
+	<p class="post-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time> <span aria-hidden="true">·</span> {{ minutes }} min read</p>
+	{%- if page.summary %}
+	<p class="lede">{{ page.summary | escape }}</p>
+	{%- endif %}
+</header>
+
+<div class="prose">
+{{ content }}
+</div>
+
+{%- if page.previous or page.next %}
+<nav class="post-nav" aria-label="More posts">
+	{%- if page.previous %}
+	<a class="post-nav-link" href="{{ page.previous.url | relative_url }}"><span>Older post</span>{{ page.previous.title | escape }}</a>
+	{%- endif %}
+	{%- if page.next %}
+	<a class="post-nav-link post-nav-link--next" href="{{ page.next.url | relative_url }}"><span>Newer post</span>{{ page.next.title | escape }}</a>
+	{%- endif %}
+</nav>
+{%- endif %}
+
+<script>
+	// Math: kramdown turns $$...$$ into \( \) or \[ \]. MathJax is loaded only when a post has some.
+	(function() {
+
+		var prose = document.querySelector('.prose'),
+			script;
+
+		if (!prose || !/\\\(|\\\[/.test(prose.textContent))
+			return;
+
+		window.MathJax = {
+			tex: {
+				inlineMath: [ ['\\(', '\\)'] ],
+				displayMath: [ ['\\[', '\\]'] ]
+			}
+		};
+
+		script = document.createElement('script');
+		script.src = 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js';
+		script.async = true;
+		document.head.appendChild(script);
+
+	})();
+</script>

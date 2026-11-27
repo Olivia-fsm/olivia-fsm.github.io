@@ -4,13 +4,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-A static personal website and academic portfolio (research publications, news, blog links, contact), hosted on GitHub Pages. It started from the HTML5 UP "Astral" template; the markup, styles and script were rewritten in the Nov. 2026 redesign, keeping the original palette and background artwork.
+A personal website and academic portfolio (research publications, news, blog, photography, contact), hosted on GitHub Pages. It started from the HTML5 UP "Astral" template; the markup, styles and script were rewritten in the Nov. 2026 redesign, keeping the original palette and background artwork.
 
 ## Architecture
 
-- **Single HTML file**: `index.html` holds all content as `<article class="panel">` blocks (`#home`, `#work`, `#blog`, `#photography`, `#contact`).
+- **Single HTML file** for everything except the blog: `index.html` holds the content as `<article class="panel">` blocks (`#home`, `#work`, `#photography`, `#contact`).
+- **Blog**: separate pages under `/blog/`, built by GitHub Pages (Jekyll) from Markdown files in `_posts/`. See "Blog" below.
 - **Navigation**: hash-based tabs handled by `assets/js/main.js` (vanilla JS, no dependencies). A hash pointing inside a panel (e.g. `#data-mixture`, `#pub-doge`) opens that panel and scrolls to the element. Without JavaScript the panels simply stack.
-- **Styles**: `assets/css/main.css` is hand-written plain CSS with custom properties at the top. There is no SCSS and no build step.
+- **Styles**: `assets/css/main.css` is hand-written plain CSS with custom properties at the top, shared by `index.html` and the blog pages. There is no SCSS and nothing to build locally.
 - **Assets**:
   - `assets/css/` - `main.css`, the local FontAwesome 5.9 stylesheet, and `images/` (background `bg.jpg` + `overlay.png`)
   - `assets/js/main.js` - panel routing, on-demand Calendly loading, footer year
@@ -24,9 +25,16 @@ A static personal website and academic portfolio (research publications, news, b
 ### Panels
 - **Home** (`#home`): intro, CV / blog / photography buttons, social links, portrait, and the News list
 - **Research** (`#work`): research interests, then publications grouped into category sections (`<section class="cat" id="...">`). The emojis after the "Research Explorations" heading (`.paper-emojis`) each link to one paper via the `id` on its `<li class="pub" id="pub-...">`; `data-name` is the label shown on hover
-- **Blog** (`#blog`): list of Medium posts
 - **Photography** (`#photography`): one folded album per place. `<nav class="albums">` holds a cover (`<a class="album" href="#photos-...">`) per place; each place's photos sit in a `<section class="place" id="photos-...">` that is hidden until it is the URL target (CSS `:target`, so it also works without JavaScript). `main.js` only marks the open album's cover and folds it on a second click. Galleries use CSS columns so photos keep their own aspect ratio, and thumbnails link to the full-size file
 - **Contact** (`#contact`): open brainstorm hours with the Calendly inline widget (script injected the first time the panel opens)
+
+### Blog
+- A post is a Markdown file in `_posts/` named `YYYY-MM-DD-short-name.md`. GitHub Pages publishes it at `/blog/short-name/`, lists it at `/blog/` (newest first) and adds it to the feed `/blog/feed.xml`. Settings are in `_config.yml`.
+- `_layouts/blog.html` is the page frame (head, nav, card, footer) and `_layouts/post.html` the post page; `blog/index.html` is the list. Their styles are in `main.css` under "Blog pages" (`.prose` is the post text). The nav in `_layouts/blog.html` repeats the one in `index.html`: change both together.
+- In `index.html` the Blog tab and the "Blogs" button simply link to `blog/`; `main.js` sends old `#blog` links there.
+- Jekyll only transforms files that start with a `---` block (posts, `blog/index.html`, layouts). `index.html` and all assets are published untouched. `CLAUDE.md` is excluded from the site in `_config.yml` because Jekyll would otherwise try to render it.
+- **The local preview cannot show blog pages** (no Jekyll on this Mac): `blog/` shows the raw template there. Check them on the live site after pushing, and check the build with `gh api repos/Olivia-fsm/olivia-fsm.github.io/pages/builds/latest`. If a build fails, the live site keeps its previous version.
+- The Decision Transformer post was moved from Medium on 27 Nov 2026; its four figures still load from Medium's image server (`cdn-images-1.medium.com`).
 
 ### Palette (CSS custom properties in `main.css`)
 - `--accent` `#809db0` steel blue for frames and rules; `--accent-deep` `#557a91` for link text and filled buttons (kept dark enough for contrast on white)
@@ -54,8 +62,24 @@ The "Scholar" row under the Publications heading (`#scholar-stats`) and the "Cit
 ### Update the CV
 Put the new PDF in `assets/cv/` and update the `href` and the "CV (Mon. YYYY)" label on the home panel button.
 
-### News / blog
-Edit the `<ul class="timeline">` (home panel) and `<ul class="posts">` (blog panel) lists.
+### News
+Edit the `<ul class="timeline">` list on the home panel.
+
+### Write a blog post
+Add `_posts/YYYY-MM-DD-short-name.md` and push. The file starts with:
+
+```
+---
+title: "Post title (keep the quotes if it contains a colon)"
+summary: "One line shown in the list, under the title and in link previews"
+---
+```
+
+- Text is Markdown (kramdown, GitHub flavour): `##` and `###` headings, lists, `> quotes`, tables, footnotes, fenced code blocks with a language name for highlighting.
+- Math is written `$$ ... $$`, both inside a sentence and on its own line; a single `$...$` is not math. MathJax loads only on posts that contain math.
+- Images: put the files in `images/blog/<short-name>/` and write `![description](/images/blog/<short-name>/file.png)`. An italic line directly under an image becomes its caption.
+- A `{{` or `{%` anywhere in a post (LaTeX such as `{{a}}` is the usual culprit) must be wrapped in `{% raw %}` ... `{% endraw %}`, or the whole site build fails.
+- A post dated in the future is not published until that day. Optional front matter: `image:` (picture for link previews), `date:` (to set a time or override the file name).
 
 ### Add a photo
 - Full-size file goes in `images/photos/<place>/` (strip location metadata first), and an 800px-wide copy with the same name in `images/photos/<place>/thumbs/`:
@@ -69,11 +93,11 @@ Edit `assets/css/main.css` directly. Breakpoints: 900px (hero stacks, tighter pa
 
 ## Static Hosting
 
-- GitHub Pages serves the files as-is: no build process.
+- GitHub Pages builds the site with Jekyll on every push to `main` (the "pages-build-deployment" action). Everything except the blog files is copied as it is, so those parts can be previewed with any static file server.
 - Optimize images before adding them (the full-resolution `images/me.jpg` is about 10 MB and is not referenced by the page).
 - All paths are relative for portability.
 
 ## File Structure Notes
 
 - `LICENSE.txt` and `README.txt` contain the original template information.
-- No package.json or build tools; FontAwesome is included locally, fonts and Calendly load from their CDNs.
+- No package.json or local build tools; FontAwesome is included locally, fonts, Calendly and MathJax (blog posts with math) load from their CDNs.

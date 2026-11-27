@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!--
+	Page frame for the blog (the list at /blog/ and every post). GitHub Pages fills in the
+	parts written in curly braces when it builds the site.
+
+	The nav below repeats the one in index.html: change both when a tab is added or renamed.
+-->
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		{%- assign summary = page.summary | default: page.description | default: site.description | strip_html | normalize_whitespace | truncate: 200 | escape %}
+		<title>{% if page.title %}{{ page.title | escape }} · {% endif %}Olivia Simin Fan</title>
+		<meta name="description" content="{{ summary }}" />
+		<meta property="og:site_name" content="{{ site.title | escape }}" />
+		<meta property="og:title" content="{{ page.title | default: site.title | escape }}" />
+		<meta property="og:description" content="{{ summary }}" />
+		<meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}" />
+		<meta property="og:url" content="{{ page.url | absolute_url }}" />
+		{%- if page.image %}
+		<meta property="og:image" content="{{ page.image | absolute_url }}" />
+		{%- endif %}
+		<link rel="canonical" href="{{ page.url | absolute_url }}" />
+		<link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="{{ '/blog/feed.xml' | relative_url }}" />
+		<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥕</text></svg>" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" />
+		<link rel="stylesheet" href="{{ '/assets/css/fontawesome-all.min.css' | relative_url }}" />
+		<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}" />
+	</head>
+	<body>
+
+		<div class="page">
+
+			<!-- Nav -->
+				<nav class="nav" aria-label="Main">
+					<a href="{{ '/' | relative_url }}#home" class="nav-link"><i class="fas fa-home" aria-hidden="true"></i><span>Home</span></a>
+					<a href="{{ '/' | relative_url }}#work" class="nav-link"><i class="fas fa-flask" aria-hidden="true"></i><span>Research</span></a>
+					<a href="{{ '/blog/' | relative_url }}" class="nav-link is-active" aria-current="page"><i class="fas fa-blog" aria-hidden="true"></i><span>Blog</span></a>
+					<a href="{{ '/' | relative_url }}#photography" class="nav-link"><i class="fas fa-camera" aria-hidden="true"></i><span>Photos</span></a>
+					<a href="{{ '/' | relative_url }}#contact" class="nav-link"><i class="fas fa-envelope" aria-hidden="true"></i><span>Contact</span></a>
+					<a href="https://twitter.com/Olivia61368522" class="nav-link nav-link--ext" target="_blank" rel="noopener" aria-label="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i><span>Twitter</span></a>
+				</nav>
+
+			<!-- Main -->
+				<main id="main" class="card">
+					<article class="panel">
+{{ content }}
+					</article>
+				</main>
+
+			<!-- Footer -->
+				<footer class="footer">
+					<p>&copy; {{ 'now' | date: '%Y' }} Olivia Simin Fan <span class="footer-sep" aria-hidden="true">·</span> <a href="mailto:simin.fan@epfl.ch">simin.fan@epfl.ch</a> <span class="footer-sep" aria-hidden="true">·</span> Design: Olivia | Simin Fan</p>
+				</footer>
+
+		</div>
+
+	</body>
+</html>
