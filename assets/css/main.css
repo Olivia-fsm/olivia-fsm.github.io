@@ -391,6 +391,25 @@
 		line-height: 1.1;
 	}
 
+		/* Chinese name after the English one, with the pinyin above each character. */
+		.name-zh {
+			margin-left: 0.15em;
+			color: var(--muted);
+			font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+			font-size: 0.5em;
+			font-weight: 400;
+			letter-spacing: 0.04em;
+			white-space: nowrap;
+		}
+
+			.name-zh rt {
+				color: var(--accent-deep);
+				font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+				font-size: 0.52em;
+				font-weight: 600;
+				letter-spacing: 0.02em;
+			}
+
 	.facts {
 		display: grid;
 		gap: 12px;
