@@ -1,0 +1,52 @@
+# Refreshes the Google Scholar numbers shown on the Research page.
+#
+# Once a day this runs scripts/update_scholar.py and publishes the result as scholar.json on the
+# "scholar-data" branch, which the page reads directly. Nothing is committed to main, so local
+# clones never fall behind. If Google Scholar refuses the request, the run ends quietly and the
+# page keeps the previous numbers.
+#
+# It can also be started by hand: Actions tab -> "Update Google Scholar numbers" -> Run workflow.
+
+name: Update Google Scholar numbers
+
+on:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scholar-data
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch the citation numbers
+        id: fetch
+        run: |
+          mkdir -p "$RUNNER_TEMP/scholar"
+          if python3 scripts/update_scholar.py --out "$RUNNER_TEMP/scholar/scholar.json"; then
+            echo "fresh=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "fresh=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Google Scholar did not return the profile page; keeping the previous numbers."
+          fi
+
+      - name: Publish to the scholar-data branch
+        if: steps.fetch.outputs.fresh == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd "$RUNNER_TEMP/scholar"
+          git init -q -b scholar-data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scholar.json
+          git commit -q -m "Google Scholar citation numbers"
+          git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" scholar-data

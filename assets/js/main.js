@@ -9,6 +9,8 @@
 	  album's cover and lets a second click on that cover fold it again.
 	- The venue buttons on the Research panel filter the publication list by the
 	  venue badge on each paper.
+	- Google Scholar numbers (totals and "Cited by" per paper) come from a JSON file
+	  that a scheduled GitHub Action refreshes; see scripts/update_scholar.py.
 	- Loads the Calendly scheduler only when the Contact panel is first opened.
 */
 
@@ -24,6 +26,8 @@
 		venueStatus = document.getElementById('venue-status'),
 		pubs = Array.prototype.slice.call(document.querySelectorAll('.pub')),
 		cats = Array.prototype.slice.call(document.querySelectorAll('.cat')),
+		scholarRow = document.getElementById('scholar-stats'),
+		scholarShown = '',
 		calendlyRequested = false;
 
 	if (panels.length === 0)
@@ -268,6 +272,145 @@
 				});
 
 		});
+
+	// Google Scholar numbers: fill in the totals and add "Cited by N" to the papers.
+
+		// Titles are compared without case, spaces or punctuation.
+			function scholarKey(title) {
+				return String(title || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+			}
+
+		// "2026-11-27" -> "27 Nov 2026".
+			function scholarDate(iso) {
+
+				var parts = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+
+				if (!parts)
+					return '';
+
+				return new Date(+parts[1], +parts[2] - 1, +parts[3])
+					.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
+			}
+
+		// The Scholar entry for a paper on this page: same title, or one title inside the other
+		// (Scholar sometimes keeps a second, partial entry). The most cited match wins.
+			function scholarMatch(papers, title) {
+
+				var key = scholarKey(title),
+					best = null;
+
+				if (!key)
+					return null;
+
+				papers.forEach(function(paper) {
+
+					var other = scholarKey(paper.title);
+
+					if (other !== key && other.indexOf(key) === -1 && !(other.length >= 30 && key.indexOf(other) !== -1))
+						return;
+
+					if (!best || paper.citations > best.citations)
+						best = paper;
+
+				});
+
+				return best;
+
+			}
+
+		function applyScholar(data) {
+
+			var updated;
+
+			if (!scholarRow || !data || typeof data.citations !== 'number' || !Array.isArray(data.papers))
+				return;
+
+			// Two copies are loaded (snapshot and daily update); keep the newer one.
+				updated = String(data.updated || '');
+
+				if (scholarShown && updated < scholarShown)
+					return;
+
+				scholarShown = updated;
+
+			Array.prototype.slice.call(scholarRow.querySelectorAll('[data-stat]')).forEach(function(el) {
+
+				var name = el.getAttribute('data-stat');
+
+				if (name === 'updated') {
+					el.setAttribute('datetime', updated);
+					el.textContent = scholarDate(updated);
+				}
+				else if (typeof data[name] === 'number')
+					el.textContent = data[name].toLocaleString('en-US');
+
+			});
+
+			scholarRow.hidden = false;
+
+			pubs.forEach(function(pub) {
+
+				var title = pub.querySelector('.pub-title'),
+					meta = pub.querySelector('.pub-meta'),
+					link = pub.querySelector('.pub-cites'),
+					paper, url, icon;
+
+				if (!title || !meta)
+					return;
+
+				paper = scholarMatch(data.papers, title.textContent);
+
+				if (link)
+					link.parentNode.removeChild(link);
+
+				if (!paper || !(paper.citations > 0))
+					return;
+
+				// Link to the list of citing papers when Scholar gives one.
+					url = String(paper.cites_url || '');
+					link = document.createElement(url.indexOf('https://scholar.google.com/') === 0 ? 'a' : 'span');
+
+					if (link.tagName === 'A') {
+						link.href = url;
+						link.target = '_blank';
+						link.rel = 'noopener';
+					}
+
+				icon = document.createElement('i');
+				icon.className = 'fas fa-quote-right';
+				icon.setAttribute('aria-hidden', 'true');
+
+				link.className = 'pub-link pub-cites';
+				link.appendChild(icon);
+				link.appendChild(document.createTextNode('Cited by ' + paper.citations.toLocaleString('en-US')));
+
+				meta.appendChild(link);
+
+			});
+
+		}
+
+		function loadScholar(url) {
+
+			if (!url || !window.fetch)
+				return;
+
+			window.fetch(url, { cache: 'no-cache' })
+				.then(function(response) {
+					return response.ok ? response.json() : null;
+				})
+				.then(applyScholar)
+				.catch(function() {
+					// No numbers from this copy; the other one, or nothing, is shown.
+				});
+
+		}
+
+		if (scholarRow) {
+			loadScholar(scholarRow.getAttribute('data-src'));
+			loadScholar(scholarRow.getAttribute('data-live'));
+		}
 
 	// Footer year.
 		(function() {

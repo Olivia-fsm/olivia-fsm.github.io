@@ -576,20 +576,56 @@
 			font-size: 1.75rem;
 		}
 
-	/* Two rows of pills under the heading: venues (filter buttons) and research areas (jump links). */
-	.venue-nav, .cat-nav {
+	/* Three rows of pills under the heading: Google Scholar numbers, venues (filter buttons)
+	   and research areas (jump links). */
+	.scholar-row, .venue-nav, .cat-nav {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 8px;
 	}
 
-	.venue-nav {
+	.scholar-row, .venue-nav {
 		margin-bottom: 12px;
 	}
 
+		/* A number from Google Scholar. */
+		.stat {
+			padding: 0.22em 0.95em;
+			border: 1px solid var(--accent-line);
+			border-radius: 999px;
+			background: var(--accent-soft);
+			color: var(--text);
+			font-size: 0.86rem;
+			line-height: 1.6;
+			text-decoration: none;
+			transition: background-color .2s ease, border-color .2s ease;
+		}
+
+			.stat b {
+				color: var(--ink);
+				font-variant-numeric: tabular-nums;
+			}
+
+			a.stat:hover {
+				border-color: var(--accent);
+				background: #ffffff;
+				color: var(--text);
+			}
+
+		.scholar-updated {
+			margin-left: auto;
+			color: var(--muted);
+			font-size: 0.8rem;
+		}
+
+		/* "Cited by N" on a paper is plain text when Scholar gives no link for it. */
+		span.pub-cites {
+			color: var(--muted);
+		}
+
 		.row-label {
-			min-width: 58px;
+			min-width: 66px;
 			color: var(--muted);
 			font-size: 0.8rem;
 			font-weight: 600;
@@ -1423,7 +1459,7 @@
 
 	@media print {
 
-		body::before, .nav, .hero-photo-cta, .calendly, .cat-nav, .venue-nav, .venue-status, .albums, .place-close {
+		body::before, .nav, .hero-photo-cta, .calendly, .cat-nav, .venue-nav, .venue-status, .scholar-updated, .albums, .place-close {
 			display: none !important;
 		}
 

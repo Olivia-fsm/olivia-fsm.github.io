@@ -16,6 +16,7 @@ A static personal website and academic portfolio (research publications, news, b
   - `assets/js/main.js` - panel routing, on-demand Calendly loading, footer year
   - `assets/webfonts/` - FontAwesome font files
   - `assets/cv/` - the CV PDF linked from the home panel
+  - `assets/data/scholar.json` - snapshot of the Google Scholar numbers (see below)
   - `images/` - profile photo (`me-web.jpg` is the web-sized copy of `me.jpg`), publication figures (`images/pubs/`, plus older `p0*.png`) and the photography gallery (`images/photos/<place>/` with `thumbs/`)
 
 ## Key Components
@@ -40,6 +41,14 @@ Copy an `<li class="pub">` block into the right `<section class="cat">` in `inde
 - With a figure: `<a class="pub-thumb" href="..."><img src="images/pubs/..." alt="" loading="lazy"></a>`
 - Without one: `<a class="pub-thumb pub-thumb--ph" href="...">Short name</a>` renders a placeholder tile
 - Venue buttons (`.venue-nav`, under the Publications heading) filter the list in `main.js` by matching each button's `data-venue` against the start of a paper's `badge--venue` text ("NeurIPS" matches "NeurIPS 2025"). Workshop badges, written "WORKSHOP @ VENUE YEAR", never match a venue button; a button with `data-venue="@"` would list them, but there is none (removed on request). Add a button when a paper appears at a new venue.
+
+### Google Scholar numbers
+The "Scholar" row under the Publications heading (`#scholar-stats`) and the "Cited by N" link on each paper are filled in by `main.js` from a JSON file with the profile's totals and per-paper counts.
+- `scripts/update_scholar.py` (standard library only) reads the public Scholar profile and writes that JSON. Run from the repository root, `python3 scripts/update_scholar.py` refreshes the snapshot `assets/data/scholar.json` that ships with the site.
+- `.github/workflows/scholar.yml` runs the script once a day and force-pushes the result as `scholar.json` to the `scholar-data` branch (one commit, no history). Nothing is committed to `main`. The page loads both copies and shows the newer one.
+- Google Scholar sometimes refuses automated requests, especially from GitHub's servers. The script then exits with code 2 and writes nothing, so the last good numbers stay. Do not add captcha workarounds.
+- Papers are matched to Scholar entries by title (ignoring case and punctuation); when Scholar lists a paper twice, the entry with more citations is used. A paper with no match or no citations shows nothing.
+- GitHub pauses scheduled workflows after 60 days without repository activity; re-enable it from the Actions tab if the date in the row stops moving.
 
 ### Update the CV
 Put the new PDF in `assets/cv/` and update the `href` and the "CV (Mon. YYYY)" label on the home panel button.

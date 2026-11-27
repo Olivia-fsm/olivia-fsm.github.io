@@ -149,6 +149,20 @@
 							</div>
 
 							<!--
+								Google Scholar numbers. data-src is a snapshot that ships with the site; data-live is the
+								copy that .github/workflows/scholar.yml refreshes every day with scripts/update_scholar.py.
+								main.js shows whichever is newer, and adds "Cited by N" to each paper below whose title
+								matches one on the Scholar profile. The row stays hidden if neither copy loads.
+							-->
+							<div class="scholar-row" id="scholar-stats" hidden data-src="assets/data/scholar.json" data-live="https://raw.githubusercontent.com/Olivia-fsm/olivia-fsm.github.io/scholar-data/scholar.json">
+								<span class="row-label">Scholar</span>
+								<a class="stat" href="https://scholar.google.com/citations?hl=en&amp;user=YFJJxpQAAAAJ" target="_blank" rel="noopener"><b data-stat="citations"></b> citations</a>
+								<span class="stat"><b data-stat="h_index"></b> h-index</span>
+								<span class="stat"><b data-stat="i10_index"></b> i10-index</span>
+								<span class="scholar-updated">Google Scholar, updated <time data-stat="updated"></time></span>
+							</div>
+
+							<!--
 								Venue buttons: each one filters the list to the papers whose venue badge starts with
 								its data-venue (so "NeurIPS" matches a "NeurIPS 2025" badge). Workshop badges, written
 								"WORKSHOP @ VENUE YEAR", never match a venue button; a button with data-venue="@" would
