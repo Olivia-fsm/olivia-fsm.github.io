@@ -63,7 +63,7 @@ The "Scholar" row under the Publications heading (`#scholar-stats`) and the "Cit
 Put the new PDF in `assets/cv/` and update the `href` and the "CV (Mon. YYYY)" label on the home panel button.
 
 ### News
-Edit the `<ul class="timeline">` list on the home panel.
+Edit the `<ul class="timeline">` list on the home panel, newest first. Items from this year and last year stay visible; older ones go into the second list inside `<details class="news-more">` ("Earlier news"), whose count in the `<summary>` must be updated by hand.
 
 ### Write a blog post
 Add `_posts/YYYY-MM-DD-short-name.md` and push. The file starts with:
