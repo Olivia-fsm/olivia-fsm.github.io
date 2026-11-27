@@ -1,212 +1,180 @@
 /*
-	Astral by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+	Olivia's WonderLand - page behaviour (no dependencies).
+
+	- Turns the <article class="panel"> blocks into tabs driven by the URL hash,
+	  so #home, #work, #blog, #photography and #contact are shareable links.
+	- A hash that points inside a panel (e.g. #data-mixture, #pub-doge) opens that panel
+	  and scrolls to the element.
+	- Photo albums are folded by CSS (:target); this script only marks the open
+	  album's cover and lets a second click on that cover fold it again.
+	- Loads the Calendly scheduler only when the Contact panel is first opened.
 */
 
-(function($) {
+(function() {
 
-	var $window = $(window),
-		$body = $('body'),
-		$wrapper = $('#wrapper'),
-		$main = $('#main'),
-		$panels = $main.children('.panel'),
-		$nav = $('#nav'), $nav_links = $nav.children('a');
+	'use strict';
 
-	// Breakpoints.
-		breakpoints({
-			xlarge:  [ '1281px',  '1680px' ],
-			large:   [ '981px',   '1280px' ],
-			medium:  [ '737px',   '980px'  ],
-			small:   [ '361px',   '736px'  ],
-			xsmall:  [ null,      '360px'  ]
-		});
+	var panels = Array.prototype.slice.call(document.querySelectorAll('.panel')),
+		navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-link[href^="#"]')),
+		albumLinks = Array.prototype.slice.call(document.querySelectorAll('.album[href^="#"]')),
+		calendlyRequested = false;
 
-	// Play initial animations on page load.
-		$window.on('load', function() {
-			window.setTimeout(function() {
-				$body.removeClass('is-preload');
-			}, 100);
-		});
+	if (panels.length === 0)
+		return;
 
-	// Nav.
-		$nav_links
-			.on('click', function(event) {
+	// Work out which panel (and which element inside it) a hash refers to.
+		function resolve(hash) {
 
-				var href = $(this).attr('href');
+			var id = '', el = null, panel = null;
 
-				// Not a panel link? Bail.
-					if (href.charAt(0) != '#'
-					||	$panels.filter(href).length == 0)
-						return;
+			try {
+				id = decodeURIComponent((hash || '').replace(/^#/, ''));
+			}
+			catch (e) {
+				id = '';
+			}
 
-				// Prevent default.
-					event.preventDefault();
-					event.stopPropagation();
+			if (id)
+				el = document.getElementById(id);
 
-				// Change panels.
-					if (window.location.hash != href)
-						window.location.hash = href;
+			if (el)
+				panel = el.closest('.panel');
 
-			});
+			// Unknown hash? Fall back to the first panel.
+				if (!panel)
+					return { panel: panels[0], target: null };
 
-	// Panels.
-
-		// Initialize.
-			(function() {
-
-				var $panel, $link;
-
-				// Get panel, link.
-					if (window.location.hash) {
-
-				 		$panel = $panels.filter(window.location.hash);
-						$link = $nav_links.filter('[href="' + window.location.hash + '"]');
-
-					}
-
-				// No panel/link? Default to first.
-					if (!$panel
-					||	$panel.length == 0) {
-
-						$panel = $panels.first();
-						$link = $nav_links.first();
-
-					}
-
-				// Deactivate all panels except this one.
-					$panels.not($panel)
-						.addClass('inactive')
-						.hide();
-
-				// Activate link.
-					$link
-						.addClass('active');
-
-				// Reset scroll.
-					$window.scrollTop(0);
-
-			})();
-
-		// Hashchange event.
-			$window.on('hashchange', function(event) {
-
-				var $panel, $link;
-
-				// Get panel, link.
-					if (window.location.hash) {
-
-				 		$panel = $panels.filter(window.location.hash);
-						$link = $nav_links.filter('[href="' + window.location.hash + '"]');
-
-						// No target panel? Bail.
-							if ($panel.length == 0)
-								return;
-
-					}
-
-				// No panel/link? Default to first.
-					else {
-
-						$panel = $panels.first();
-						$link = $nav_links.first();
-
-					}
-
-				// Deactivate all panels.
-					$panels.addClass('inactive');
-
-				// Deactivate all links.
-					$nav_links.removeClass('active');
-
-				// Activate target link.
-					$link.addClass('active');
-
-				// Set max/min height.
-					$main
-						.css('max-height', $main.height() + 'px')
-						.css('min-height', $main.height() + 'px');
-
-				// Delay.
-					setTimeout(function() {
-
-						// Hide all panels.
-							$panels.hide();
-
-						// Show target panel.
-							$panel.show();
-
-						// Set new max/min height.
-							$main
-								.css('max-height', $panel.outerHeight() + 'px')
-								.css('min-height', $panel.outerHeight() + 'px');
-
-						// Reset scroll.
-							$window.scrollTop(0);
-
-						// Delay.
-							window.setTimeout(function() {
-
-								// Activate target panel.
-									$panel.removeClass('inactive');
-
-								// Clear max/min height.
-									$main
-										.css('max-height', '')
-										.css('min-height', '');
-
-								// IE: Refresh.
-									$window.triggerHandler('--refresh');
-
-								// Unlock.
-									locked = false;
-
-							}, (breakpoints.active('small') ? 0 : 500));
-
-					}, 250);
-
-			});
-
-	// IE: Fixes.
-		if (browser.name == 'ie') {
-
-			// Fix min-height/flexbox.
-				$window.on('--refresh', function() {
-
-					$wrapper.css('height', 'auto');
-
-					window.setTimeout(function() {
-
-						var h = $wrapper.height(),
-							wh = $window.height();
-
-						if (h < wh)
-							$wrapper.css('height', '100vh');
-
-					}, 0);
-
-				});
-
-				$window.on('resize load', function() {
-					$window.triggerHandler('--refresh');
-				});
-
-			// Fix intro pic.
-				$('.panel.intro').each(function() {
-
-					var $pic = $(this).children('.pic'),
-						$img = $pic.children('img');
-
-					$pic
-						.css('background-image', 'url(' + $img.attr('src') + ')')
-						.css('background-size', 'cover')
-						.css('background-position', 'center');
-
-					$img
-						.css('visibility', 'hidden');
-
-				});
+			return { panel: panel, target: (el === panel ? null : el) };
 
 		}
 
-})(jQuery);
+	// Show the panel for a hash.
+		function show(hash, isInitial) {
+
+			var r = resolve(hash),
+				changed = !r.panel.classList.contains('is-active');
+
+			panels.forEach(function(panel) {
+				panel.classList.toggle('is-active', panel === r.panel);
+			});
+
+			navLinks.forEach(function(link) {
+
+				if (link.getAttribute('href') === '#' + r.panel.id) {
+					link.classList.add('is-active');
+					link.setAttribute('aria-current', 'page');
+				}
+				else {
+					link.classList.remove('is-active');
+					link.removeAttribute('aria-current');
+				}
+
+			});
+
+			// Photo albums: mark the cover whose album is open (CSS shows the album itself via :target).
+				albumLinks.forEach(function(link) {
+
+					if (r.target && link.getAttribute('href') === '#' + r.target.id)
+						link.setAttribute('aria-current', 'true');
+					else
+						link.removeAttribute('aria-current');
+
+				});
+
+			if (r.panel.getAttribute('data-title'))
+				document.title = r.panel.getAttribute('data-title');
+
+			if (r.panel.id === 'contact')
+				loadCalendly();
+
+			if (r.target)
+				r.target.scrollIntoView({ behavior: (changed ? 'auto' : 'smooth'), block: 'start' });
+			else if (changed && !isInitial)
+				window.scrollTo(0, 0);
+
+		}
+
+	// Calendly inline widget, loaded on demand.
+		function loadCalendly() {
+
+			var box = document.getElementById('calendly'),
+				url, script;
+
+			if (calendlyRequested || !box)
+				return;
+
+			calendlyRequested = true;
+			url = box.getAttribute('data-url');
+
+			script = document.createElement('script');
+			script.src = 'https://assets.calendly.com/assets/external/widget.js';
+			script.async = true;
+
+			script.onload = function() {
+
+				if (!window.Calendly)
+					return script.onerror();
+
+				box.textContent = '';
+				window.Calendly.initInlineWidget({ url: url, parentElement: box });
+
+			};
+
+			script.onerror = function() {
+
+				var note = document.createElement('p'),
+					link = document.createElement('a');
+
+				note.className = 'calendly-note';
+				note.textContent = 'The scheduler could not be loaded here. ';
+
+				link.href = url;
+				link.target = '_blank';
+				link.rel = 'noopener';
+				link.textContent = 'Open it on Calendly instead.';
+
+				note.appendChild(link);
+				box.textContent = '';
+				box.appendChild(note);
+
+			};
+
+			document.head.appendChild(script);
+
+		}
+
+	// Photo albums: clicking the cover of the album that is already open folds it again.
+		albumLinks.forEach(function(link) {
+
+			link.addEventListener('click', function(event) {
+
+				var panel = link.closest('.panel');
+
+				if (link.getAttribute('aria-current') !== 'true' || !panel)
+					return;
+
+				event.preventDefault();
+				window.location.hash = '#' + panel.id;
+
+			});
+
+		});
+
+	// Footer year.
+		(function() {
+
+			var year = document.getElementById('year');
+
+			if (year)
+				year.textContent = String(new Date().getFullYear());
+
+		})();
+
+	// Go.
+		window.addEventListener('hashchange', function() {
+			show(window.location.hash, false);
+		});
+
+		show(window.location.hash, true);
+
+})();

@@ -1,361 +1,731 @@
-<!DOCTYPE HTML>
+<!DOCTYPE html>
 <!--
-	Astral by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+	Olivia's WonderLand - personal site of Olivia Simin Fan.
+
+	Originally built on "Astral" by HTML5 UP (html5up.net | @ajlkn, CCA 3.0 license, see LICENSE.txt).
+	The background artwork and colour palette are carried over from that design;
+	markup, styles and script were rewritten in the Nov. 2026 redesign.
+
+	Editing guide
+	- Panels: each <article class="panel"> below is one tab (home, work, blog, photography, contact).
+	- Publications: copy a <li class="pub"> block inside the matching <section class="cat">.
+	  Use <span class="badge badge--venue"> for accepted venues, badge--pre for preprints /
+	  in-submission work, badge--award for awards. Update the count in the matching chip.
+	- A paper without a figure uses <... class="pub-thumb pub-thumb--ph">Short name</...>;
+	  swap it for <a class="pub-thumb" href="..."><img src="images/pubs/..." alt="" loading="lazy"></a>
+	  once you have an image.
+	- Paper emojis: the emojis after "Research Explorations" each link to one paper through the
+	  id on its <li class="pub" id="pub-...">; data-name is the label shown on hover.
+	- Photos: one folded album per place; see the comment at the top of the photography panel.
 -->
-<html>
+<html lang="en" class="no-js">
 	<head>
-		<title>Olivia-WonderLand</title>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Olivia Simin Fan · Olivia's WonderLand</title>
+		<meta name="description" content="Olivia Simin Fan, Ph.D. candidate in Machine Learning at EPFL. Research on data selection, curriculum design and training dynamics of large foundation models." />
+		<script>document.documentElement.className = 'js';</script>
+		<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥕</text></svg>" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" />
+		<link rel="stylesheet" href="assets/css/fontawesome-all.min.css" />
 		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-		
 	</head>
-	<body class="is-preload">
+	<body>
 
-		<!-- Wrapper-->
-			<div id="wrapper">
-				<!-- Nav -->
-					<nav id="nav">
-						<a href="#" class="icon solid fa-home"><span>Home</span></a>
-						<a href="#work" class="icon solid fa-folder"><span>Work</span></a>
-						<a href="#contact" class="icon solid fa-envelope"><span>Contact</span></a>
-						<a href="https://twitter.com/Olivia61368522" class="icon brands fa-twitter"><span>Twitter</span></a>
-					</nav>
+		<div class="page">
 
-				<!-- Main -->
-					<div id="main">
+			<!-- Nav -->
+				<nav class="nav" aria-label="Main">
+					<a href="#home" class="nav-link"><i class="fas fa-home" aria-hidden="true"></i><span>Home</span></a>
+					<a href="#work" class="nav-link"><i class="fas fa-flask" aria-hidden="true"></i><span>Research</span></a>
+					<a href="#blog" class="nav-link"><i class="fas fa-blog" aria-hidden="true"></i><span>Blog</span></a>
+					<a href="#photography" class="nav-link"><i class="fas fa-camera" aria-hidden="true"></i><span>Photos</span></a>
+					<a href="#contact" class="nav-link"><i class="fas fa-envelope" aria-hidden="true"></i><span>Contact</span></a>
+					<a href="https://twitter.com/Olivia61368522" class="nav-link nav-link--ext" target="_blank" rel="noopener" aria-label="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i><span>Twitter</span></a>
+				</nav>
 
-						<!-- Me -->
-							<article id="home" class="panel intro">
-								<header>
-									<!-- <style type="text/css">
-									　　 a:link { text-decoration: none;color: blue}
-									　　 a:active { text-decoration:blink}
-									　　 a:hover { text-decoration:underline;color: red} 
-									　　 a:visited { text-decoration: none;color: green}
-									</style> -->
-									<style> p.welcome { 
-										padding: 0px;
-										font-size:10px;
-										font-family:  Arial, Helvetica, sans-serif;
-										border-bottom: dashed grey;
-									}</style>
-									<style>a.button {
-										-moz-appearance: none;
-										-webkit-appearance: none;
-										-ms-appearance: none;
-										appearance: none;
-										-moz-transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out, border-color 0.2s ease-in-out;
-										-webkit-transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out, border-color 0.2s ease-in-out;
-										-ms-transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out, border-color 0.2s ease-in-out;
-										transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out, border-color 0.2s ease-in-out;
-										background-color: transparent;
-										border-radius: 0.35em;
-										border: solid 3px rgba(128, 157, 176, 0.95);
-										color: #787878 !important;
-										cursor: pointer;
-										display: inline-block;
-										font-weight: 400;
-										height: calc(3em+6px);
-										line-height: 3.15em;
-										min-width: 10em;
-										padding: 0 0.5em;
-										text-align: center;
-										text-decoration: none;
-										white-space: nowrap;
-									}</style>
-									
-									<h1>Olivia (Simin) Fan</h1>
-									<!-- <ul ></ul> -->
-									<style> p.indent { padding-left: 1.0em; font-size: 6px;}</style>
-									<p class="indent"> <li>  Ph.D. candidate in <b>Machine Learning</b> at <a href="https://www.epfl.ch/education/phd/edic-computer-and-communication-sciences/"> École Polytechnique Fédérale de Lausanne (EPFL)</a>, advised by <a href="https://people.epfl.ch/martin.jaggi">Prof. Martin Jaggi</a>.</p> </li>
-									<p class="indent"> <li>  B.Sc. (honor) in <b>Computer Science</b> at <a href="https://cse.engin.umich.edu/"> University of Michigan</a>, previously worked with <a href="https://web.eecs.umich.edu/~mihalcea/">Prof. Rada Mihalcea</a>, <a href="https://web.eecs.umich.edu/~wangluxy/">Prof. Lu Wang</a> and <a href="https://jieliu6.github.io/">Prof. Jie Liu</a>.</p> </li>
-									<p class="indent"> <li>  B.Sc. (government honor) in <b>Electrical and Computer Engineering</b> at <a href="https://cse.engin.umich.edu/"> Shanghai Jiao Tong University</a>.</p> </li>
-									
-									<!-- <p class="indent"> <li>  I am expected to get my Bachelor's Degree in Science and Engineering in June 2022, and am applying for a PhD. position in <b> Computer Science(NLP) </b> or <b>the Cross-Field of Bioinformatics and Natural Language Processing</b> direction.</p> </li> -->
-									<p class="indent"> <li>  I am mainly working on <b>Skiing</b>, <b>Photography</b>, <b>Piano</b>, <b>Singing</b>, <b>Ballet&Yoga</b>, <b>Tennis</b>, with leisure time hobby as <b>Machine Learning research</b> ;).</p> </li>
-									
-									<!-- <br></br> -->
-									<div class="row" align="center">
-										<div class="column">
-											<ul class="actions">
-												<li><a class="button" href="https://drive.google.com/file/d/1jyr_gw1JEPwX_f4zJj1ERlnX-CHcFoe1/view?usp=sharing"> CV (Jan. 2025)</a>
-												</li>
-											</ul>
-										</div>
-										<div class="column">
-											<ul class="actions">
-												<li><a class="button" href="https://medium.com/@oliviaaa_36615"> Blogs </a>
-												</li>
-											</ul>
-										</div>
-										<div class="column">
-											<ul class="actions">
-												<li><a class="button" href="https://www.goodreads.com/?ref=nav_home"> Book & Movies </a>
-												</li>
-											</ul>
-										</div>
-									</div>
-								<!-- <br></br> -->
-								&nbsp;&nbsp;&nbsp;================================================================
-									<p class="welcom"> &nbsp;&nbsp;&nbsp;&nbsp;❀<i>Welcome to Olivia's WonderLand</i>&nbsp;🥕 <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <i>&nbsp;&nbsp;&nbsp;&nbsp; Wish you a nice day! :)</i> </p>
-								</header>
-								<a href="#work" class="jumplink pic">
-									<span class="arrow icon solid fa-chevron-right"><span>See my work</span></span>
-									<img src="images/me.jpg" alt="" />
-								</a>
-							</article>
+			<!-- Main -->
+				<main id="main" class="card">
 
-						<!-- Work -->
-							<article id="work" class="panel">
-								<header>
-									<style> li.indent { padding-left: 0em; font-size: 18px;}</style>
-									<style> h4.small { margin:0; padding-left: 0em; font-size: 18px;}</style>
-									<style> p.smallsmall { margin:0; padding-left: 0em; font-size: 16px;}</style>
-									
-									<h2>Research Explorations<span style="font-size:30px">🧐</span></h2>
-								</header>
-								My research interests lie in effective and efficient training of large foundation models, especially LLMs, from the following perspectives:
-								<ul>
-									<li>
-										<b>Data selection and curriculum design</b> for foundation model training;
-									</li>
-									<li>
-										Efficient pretraining and post-training algorithms; 
-									</li>
-									<li> 
-										Understanding LLM <b>training dynamics</b> and <b>generalization</b> behaviours;
-									</li>
-									<li> 
-										Foundation models for <b>scientific research</b> (AI4Science).
-									</li>
-								</ul>  
-								<section><h3>Publications</h3>
-									<div class="row">
-										<div class="col-6 col-6-medium col-12-small" align="center">
-											<a href="https://arxiv.org/pdf/2505.20380" class="image fit"><img src="images/pubs/2025-GRAPE.png" alt=""></a>
-											<h4 class="small">GRAPE: Optimize Data Mixture for Group Robust Multi-target Adaptive Pretraining</h4>
-											<p class="smallsmall"><b>Simin Fan</b>, Maria Ios Glarou, Martin Jaggi</br>
-												<b>[preprint]</b></p> 
-										</div>
-										<div class="col-6 col-6-medium col-12-small" align="center">
-											<a href="https://arxiv.org/abs/2504.17243" class="image fit"><img src="images/pubs/2025-neuralgrok.png" ></a>
-											<h4 class="small">NeuralGrok: Accelerate Grokking by Neural Gradient Transformation</h4>
-											<p class="smallsmall">Xinyu Zhou*, <b>Simin Fan*</b>, Martin Jaggi, Jie Fu</br>
-											<b>[preprint]</b></p>	
-										</div>
-									</div>
-									<div class="row">
-										<div class="col-6 col-6-medium col-12-small" align="center">
-											<a href="https://arxiv.org/abs/2410.02498" class="image fit"><img src="images/pubs/2024-dga.png" alt=""></a>
-											<h4 class="small">Dynamic Gradient Alignment for Online Data Mixing</h4>
-											<p class="smallsmall"><b>Simin Fan</b>, Pierre Ablin, David Grangier</br>
-												<b>[preprint]</b></p> 
-										</div>
-										<div class="col-6 col-6-medium col-12-small" align="center">
-											<a href="https://arxiv.org/abs/2410.03735" class="image fit"><img src="images/pubs/2024-CRISP.png" ></a>
-											<h4 class="small">Task-Adaptive Pretrained Language Models via Clustered-Importance Sampling</h4>
-											<p class="smallsmall">David Grangier, <b>Simin Fan</b>, Skyler Seto, Pierre Ablin</br>
-											<b>ICLR 2025</b></p>	
-										</div>
-									</div>
-									<div class="row">
-										<div class="col-6 col-6-medium col-12-small" align="center">
-											<a href="https://arxiv.org/abs/2410.05090" class="image fit"><img src="images/pubs/2024-hyperinf-2.jpg" alt=""></a>
-											<h4 class="small">HyperINF: Unleashing the HyperPower of the Schulz's Method for Data Influence Estimation</h4>
-											<p class="smallsmall">Xinyu Zhou*, <b>Simin Fan*</b>, Martin Jaggi. </br>
-												<b>[COLM 2025, DMLR Workshop@ICML 2024]</b></p> 
-										</div>
-										<div class="col-6 col-6-medium col-12-small" align="center">
-											<a href="https://arxiv.org/abs/2310.15389" class="image fit"><img src="images/pubs/2024-meditron.png" ></a>
-											<h4 class="small">MEDITRON-70B: Scaling Medical Pretraining for
-												Large Language Models</h4>
-											<p class="smallsmall">Zeming Chen, Alejandro Hernández Cano, ..., <b>Simin Fan</b>, Martin Jaggi, Antoine Bosselut. </br>
-											<b>[preprint]</b></p>	
-										</div>
-									</div>
-									<div class="row">
-										<div class="col-6 col-6-medium col-12-small" align="center">
-											<a href="https://arxiv.org/abs/2310.15393" class="image fit"><img src="images/pubs/doge-icml.png" alt=""></a>
-											<h4 class="small">DOGE: Domain Reweighting with Generalization Estimation</h4>
-											<p class="smallsmall"><b>Simin Fan</b>, Matteo Pagliardini, Martin Jaggi. </br>
-												<b>[ICML 2024]</b></p> 
-										</div>
-										<div class="col-6 col-6-medium col-12-small" align="center">
-											<a href="https://arxiv.org/abs/2310.15389" class="image fit"><img src="images/pubs/2023-irreducible_curriculum.jpg" ></a>
-											<h4 class="small">Irreducible Curriculum for Language Model Pretraining</h4>
-											<p class="smallsmall"><b>Simin Fan</b>, Martin Jaggi. </br>
-											<b>[NeurIPS 2023 Workshop]</b></p>	
-										</div>
-									</div>
-									<div class="row">
-										<div class="col-6 col-6-medium col-12-small" align="center">
-											<a href="https://dl.acm.org/doi/10.1145/3544548.3580957" class="image fit"><img src="images/p02.png" alt=""></a>
-											<h4 class="small">ReadingQuizMaker: A Human-NLP Collaborative System that Supports Instructors to Design
-												High-Quality Reading Quiz Questions</h4>
-											<p class="smallsmall">Xinyi Lu, <b>Simin Fan</b>, Jessica Houghton, Lu Wang, Xu Wang. </br>
-												<b>[CHI 2023, Best Paper Nomination]</b></p>	
-										</div>
-										<div class="col-6 col-6-medium col-12-small" align="center">
-											<a href="https://aclanthology.org/2022.naacl-main.22/" class="image fit"><img src="images/p01.png" ></a>
-											<h4 class="small">Towards Process-Oriented, Modular, and Versatile Question Generation that Meets Educational
-												Needs</h4>
-											<p class="smallsmall">Xu Wang, <b>Simin Fan</b>, Jessica Houghton, Lu Wang. </br>
-											<b>[NAACL 2022]</b></p>
-										</div>
-									</div>
-									<div class="row">
-										<div class="col-6 col-6-medium col-12-small" align="center">
-											<a href="https://hackmd.io/@Olivia-fsm/SJeateIPF" class="image fit"><img src="images/p03.png" ></a>
-											<h4 class="small">Genetic Risk Converges on Regulatory Networks Mediating Early Type-2 Diabetes </h4>
-											<p class="smallsmall">Walker JT, Saunders DC, Rai V, Dai C, Orchard P, Hopkirk AL, Reihsmann CV, Tao Y, <b>Fan S</b>, Shrestha S, Varshney A, Wright JJ, Pettway YD, Ventresca C, Agarwala S, Aramandla R, Poffenberger G, Jenkins R, Hart NJ, Greiner DL, Shultz LD, Bottino R, Liu J, Parker SC, Powers AC, Brissova M. </br>
-											<b>[Nature 2023]</b></p>
-										</div>
+					<!-- Home -->
+						<article id="home" class="panel panel--home" data-title="Olivia Simin Fan · Olivia's WonderLand">
+							<div class="hero">
+								<div class="hero-text">
+									<p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true">❀</span> Welcome to Olivia's WonderLand <span aria-hidden="true">🥕</span></p>
+									<h1>Olivia Simin Fan</h1>
 
-										<div class="col-6 col-6-medium col-12-small" align="center">
-											<a href="https://hackmd.io/@Olivia-fsm/ByhpGVIvt" class="image fit"><img src="images/p04.png" ></a>
-											<h4 class="small">Historical OCR Text Quality Analysis and Post-correction </h4>
-											<p class="smallsmall">Instructor: Prof. <a href="https://midas.umich.edu/faculty-member/sindhu-kutty/">Sindhu Kutty </a>(UMICH)<br>
-											Sponsors: Dr. John Dillon, Dr. Dan Hepp(ProQuest) <br>
-											<b>[Multi-disciplinary Project with ProQuest 2022]</b></p>
-										</div>
+									<ul class="facts">
+										<li>
+											<i class="fas fa-graduation-cap" aria-hidden="true"></i>
+											<span>Ph.D. candidate in <b>Machine Learning</b> at <a href="https://www.epfl.ch/education/phd/edic-computer-and-communication-sciences/" target="_blank" rel="noopener">École Polytechnique Fédérale de Lausanne (EPFL)</a>, advised by <a href="https://people.epfl.ch/martin.jaggi" target="_blank" rel="noopener">Prof. Martin Jaggi</a>.</span>
+										</li>
+										<li>
+											<i class="fas fa-university" aria-hidden="true"></i>
+											<span>B.Sc. (honor) in <b>Computer Science</b> at <a href="https://cse.engin.umich.edu/" target="_blank" rel="noopener">University of Michigan</a>, previously worked with <a href="https://web.eecs.umich.edu/~mihalcea/" target="_blank" rel="noopener">Prof. Rada Mihalcea</a>, <a href="https://web.eecs.umich.edu/~wangluxy/" target="_blank" rel="noopener">Prof. Lu Wang</a> and <a href="https://jieliu6.github.io/" target="_blank" rel="noopener">Prof. Jie Liu</a>.</span>
+										</li>
+										<li>
+											<i class="fas fa-university" aria-hidden="true"></i>
+											<span>B.Sc. (government honor) in <b>Electrical and Computer Engineering</b> at <a href="https://en.sjtu.edu.cn/" target="_blank" rel="noopener">Shanghai Jiao Tong University</a>.</span>
+										</li>
+										<li>
+											<i class="fas fa-skiing" aria-hidden="true"></i>
+											<span>I am mainly working on <b>Skiing</b>, <b>Photography</b>, <b>Piano</b>, <b>Singing</b>, <b>Ballet &amp; Yoga</b>, <b>Tennis</b>, with leisure time hobby as <b>Machine Learning research</b> ;).</span>
+										</li>
+									</ul>
+
+									<div class="actions">
+										<a class="btn btn--primary" href="assets/cv/SiminFan_CV_202612.pdf" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i>CV (Dec. 2026)</a>
+										<a class="btn" href="https://medium.com/@oliviaaa_36615" target="_blank" rel="noopener"><i class="fab fa-medium" aria-hidden="true"></i>Blogs</a>
+										<a class="btn" href="#photography"><i class="fas fa-camera-retro" aria-hidden="true"></i>Photography</a>
 									</div>
-								</section>
-							</article>
 
-						<!-- Contects -->
-							<article id="contact" class="panel">
-								<header>
-									<style> a.widget { 
-										/* width: 3080px; */
-										background-color: rgb(255,255,255);
-										padding-left: 20px;
-										align-items: center;
-									} </style>
-								<h2 align-items="center"> &nbsp;&nbsp; News 🐾
-									<!-- <script type="text/javascript" id="clustrmaps" src="//clustrmaps.com/map_v2.js?d=wK28QI1AvoMIpC3U6mXHBqwF1aMDNv4IthgUGjXHnog&cl=ffffff&w=a"></script> -->
-								</h2><br>
-
-								</header>
-								<!-- <div class="container"> -->
-									<!-- <div class="container" id="div-twitter">
-										<a class="twitter-timeline" id="twitter" data-width=50% data-height=650 data-theme=light
-											href="https://twitter.com/Olivia61368522?ref_src=twsrc%5Etfw">Recent Tweets by Olivia</a>
-										<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
-									</div> -->
-									<div class="container" id="div-news" >
-										<ul>
-											<li>
-												<strong>[09/2024]&nbsp; <font color="red">New!</font></strong>
-												Will give a talk at <b><a href="https://mlcollective.org/dlct/" target="_blank">Deep Learning: Classics and Trends (DLCT)</a></b> on <b>Sept. 20</b>. Save the date if you are interested! 🐶 
-											</li>
-											<li>
-												<strong>[07/2024]&nbsp; <font color="red">New!</font></strong>
-												Attending ICML 2024 at Vienna! Reach out to me if you want to chat ☕️
-											</li>
-											<li>
-												<strong>[07/2024]&nbsp; <font color="red">New!</font></strong>
-												One paper on Data Attribution is accepted to
-												<b><a href="https://icml.cc/virtual/2024/workshop/29961" target="_blank">DMLR @ICML 2024</a></b>.
-											</li>
-											<li>
-												<strong>[05/2024]&nbsp; <font color="red">New!</font></strong>
-												One paper on Data Mixture for LLM pretraining is accepted to
-												<b><a href="https://icml.cc/virtual/2024/poster/34869" target="_blank">ICML 2024</a></b>.
-											</li>
+									<div class="hero-foot">
+										<ul class="socials">
+											<li><a href="mailto:simin.fan@epfl.ch" aria-label="Email" title="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a></li>
+											<li><a href="https://scholar.google.com/citations?hl=en&amp;user=YFJJxpQAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar"><i class="fas fa-graduation-cap" aria-hidden="true"></i></a></li>
+											<li><a href="https://github.com/Olivia-fsm" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a></li>
+											<li><a href="https://twitter.com/Olivia61368522" target="_blank" rel="noopener" aria-label="Twitter" title="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a></li>
 										</ul>
-										
-										<!-- <button onclick="showMore()" id="showMoreBtn">Show more</button> -->
+										<p class="signoff">Wish you a nice day! :)</p>
 									</div>
-									
-								<header style="margin-top: 60px;">
-									<style> a.widget { 
-										/* width: 3080px; */
-										background-color: rgb(255,255,255);
-										padding-left: 20px;
-										align-items: center;
-									} </style>
-								
-								<h2 align-items="center"> &nbsp;&nbsp; Open Brainstorm Hours 🥂
-									<!-- <script type="text/javascript" id="clustrmaps" src="//clustrmaps.com/map_v2.js?d=wK28QI1AvoMIpC3U6mXHBqwF1aMDNv4IthgUGjXHnog&cl=ffffff&w=a"></script> -->
-								</h2><br>
-
-								</header>
-								<div class="container" id="div-chat" style="margin-left: 50px;">
-									<p style="font-size: 20px; margin-bottom: 20px;">
-										I host open brainstorm hours for discussing <b>research ideas, career advice, or just casual conversations about ML/AI</b>. 
-										Feel free to book a 30-minute coffee chat with me! Whether you're a fellow researcher, student, or just curious about my work, 
-										I'd love to connect and exchange ideas. 💭☕
-									</p>
-									
-									<!-- Calendly inline widget begin -->
-									<div class="calendly-inline-widget" 
-										 data-url="https://calendly.com/oliviafan1999" 
-										 style="min-width:320px;height:700px;border-radius:8px;">
-									</div>
-									<script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
-									<!-- Calendly inline widget end -->
-									
-									<!-- Fallback for browsers without JavaScript support -->
-									<noscript>
-										<p style="text-align: center; margin-top: 20px;">
-											<a href="https://calendly.com/oliviafan1999" target="_blank" 
-											   style="display: inline-block; padding: 12px 24px; background-color: #006BFF; color: white; text-decoration: none; border-radius: 6px;">
-												Book a Meeting on Calendly
-											</a>
-										</p>
-									</noscript>
-									
-									<!-- <button onclick="showMore()" id="showMoreBtn">Show more</button> -->
 								</div>
 
-								<!-- </div> -->
-								<!-- <form action="#" method="post">
+								<a href="#work" class="hero-photo" aria-label="See my research">
+									<img src="images/me-web.jpg" alt="Portrait of Olivia Simin Fan" width="1000" height="1500" />
+									<span class="hero-photo-cta">See my research <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+								</a>
+							</div>
+
+							<section class="news" aria-labelledby="news-title">
+								<h2 id="news-title" class="section-title">News <span aria-hidden="true">🐾</span></h2>
+								<ul class="timeline">
+									<li>
+										<time datetime="2024-09">09/2024</time>
+										<p>Will give a talk at <b><a href="https://mlcollective.org/dlct/" target="_blank" rel="noopener">Deep Learning: Classics and Trends (DLCT)</a></b> on <b>Sept. 20</b>. Save the date if you are interested! 🐶</p>
+									</li>
+									<li>
+										<time datetime="2024-07">07/2024</time>
+										<p>Attending ICML 2024 at Vienna! Reach out to me if you want to chat ☕️</p>
+									</li>
+									<li>
+										<time datetime="2024-07">07/2024</time>
+										<p>One paper on Data Attribution is accepted to <b><a href="https://icml.cc/virtual/2024/workshop/29961" target="_blank" rel="noopener">DMLR @ICML 2024</a></b>.</p>
+									</li>
+									<li>
+										<time datetime="2024-05">05/2024</time>
+										<p>One paper on Data Mixture for LLM pretraining is accepted to <b><a href="https://icml.cc/virtual/2024/poster/34869" target="_blank" rel="noopener">ICML 2024</a></b>.</p>
+									</li>
+								</ul>
+							</section>
+						</article>
+
+					<!-- Research -->
+						<article id="work" class="panel" data-title="Research · Olivia Simin Fan">
+							<header class="panel-head">
+								<h2>Research Explorations
+									<span class="paper-emojis">
+										<a href="#pub-doge" data-name="DOGE" aria-label="Jump to the DOGE paper">🐶</a>
+										<a href="#pub-grape" data-name="GRAPE" aria-label="Jump to the GRAPE paper">🍇</a>
+										<a href="#pub-crisp" data-name="CRISP" aria-label="Jump to the CRISP paper">🧩</a>
+										<a href="#pub-optiselect" data-name="OptiSelect" aria-label="Jump to the OptiSelect paper">🎯</a>
+										<a href="#pub-daisy" data-name="DAiSy" aria-label="Jump to the DAiSy paper">🌼</a>
+									</span>
+								</h2>
+								<p class="lede">My research interests lie in effective and efficient training of large foundation models, especially LLMs, from the following perspectives:</p>
+							</header>
+
+							<ul class="interests">
+								<li><i class="fas fa-database" aria-hidden="true"></i><span><b>Data selection and curriculum design</b> for foundation model training;</span></li>
+								<li><i class="fas fa-rocket" aria-hidden="true"></i><span>Efficient pretraining and post-training algorithms;</span></li>
+								<li><i class="fas fa-chart-line" aria-hidden="true"></i><span>Understanding LLM <b>training dynamics</b> and <b>generalization</b> behaviours;</span></li>
+								<li><i class="fas fa-microscope" aria-hidden="true"></i><span>Foundation models for <b>scientific research</b> (AI4Science).</span></li>
+							</ul>
+
+							<div class="pubs-head">
+								<h3>Publications</h3>
+								<a class="text-link" href="https://scholar.google.com/citations?hl=en&amp;user=YFJJxpQAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" target="_blank" rel="noopener">Google Scholar <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+							</div>
+
+							<nav class="cat-nav" aria-label="Research areas">
+								<a class="chip" href="#data-mixture">Data Mixture Optimization <span class="chip-count">4</span></a>
+								<a class="chip" href="#data-selection">Data Selection, Attribution &amp; Curriculum <span class="chip-count">4</span></a>
+								<a class="chip" href="#training-dynamics">Optimization &amp; Training Dynamics <span class="chip-count">5</span></a>
+								<a class="chip" href="#foundation-models">Foundation Models for Science &amp; Society <span class="chip-count">3</span></a>
+								<a class="chip" href="#nlp-education">NLP for Education &amp; Earlier Projects <span class="chip-count">3</span></a>
+							</nav>
+
+							<!-- 01 · Data mixture -->
+							<section class="cat" id="data-mixture">
+								<header class="cat-head">
+									<span class="cat-num" aria-hidden="true">01</span>
 									<div>
-										<div class="row">
-											<div class="col-6 col-12-medium">
-												<input type="text" name="name" placeholder="Name" />
-											</div>
-											<div class="col-6 col-12-medium">
-												<input type="text" name="email" placeholder="Email" />
-											</div>
-											<div class="col-12">
-												<input type="text" name="subject" placeholder="Subject" />
-											</div>
-											<div class="col-12">
-												<textarea name="message" placeholder="Message" rows="6"></textarea>
-											</div>
-											<div class="col-12">
-												<input herf="mailto:oliviaaa@umich.edu" type="submit" value="Send Message" >
-											</div>
-										</div>
+										<h4>Data Mixture Optimization</h4>
+										<p>How much of each data source should a model see? Algorithms that learn domain weights and sampling distributions for LLM pretraining.</p>
 									</div>
-								</form>
-							 -->
-								
-								<!-- <script type="text/javascript" id="clstr_globe" src="//clustrmaps.com/globe.js?d=k57AX61BPOdWhtbIMo3H60ZCpo482mjjaYpxf0KbSZA"></script> -->
-							</article>
+								</header>
+								<ul class="pubs">
+									<li class="pub" id="pub-grape">
+										<a class="pub-thumb" href="https://arxiv.org/abs/2505.20380" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/pubs/2025-GRAPE-task-weights.png" alt="" loading="lazy" /></a>
+										<div class="pub-body">
+											<h5 class="pub-title"><a href="https://arxiv.org/abs/2505.20380" target="_blank" rel="noopener">GRAPE: Optimize Data Mixture for Group Robust Multi-target Adaptive Pretraining</a></h5>
+											<p class="pub-authors"><b>Simin Fan</b>, Maria Ios Glarou, Martin Jaggi</p>
+											<p class="pub-meta"><span class="badge badge--venue">NeurIPS 2025</span><a class="pub-link" href="https://arxiv.org/abs/2505.20380" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i>arXiv</a></p>
+										</div>
+									</li>
+									<li class="pub" id="pub-crisp">
+										<a class="pub-thumb" href="https://arxiv.org/abs/2410.03735" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/pubs/2024-CRISP.png" alt="" loading="lazy" /></a>
+										<div class="pub-body">
+											<h5 class="pub-title"><a href="https://arxiv.org/abs/2410.03735" target="_blank" rel="noopener">Task-Adaptive Pretrained Language Models via Clustered-Importance Sampling</a></h5>
+											<p class="pub-authors">David Grangier, <b>Simin Fan</b>, Skyler Seto, Pierre Ablin</p>
+											<p class="pub-meta"><span class="badge badge--venue">ICLR 2025</span><a class="pub-link" href="https://arxiv.org/abs/2410.03735" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i>arXiv</a></p>
+										</div>
+									</li>
+									<li class="pub">
+										<a class="pub-thumb" href="https://arxiv.org/abs/2410.02498" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/pubs/2024-dga.png" alt="" loading="lazy" /></a>
+										<div class="pub-body">
+											<h5 class="pub-title"><a href="https://arxiv.org/abs/2410.02498" target="_blank" rel="noopener">Dynamic Gradient Alignment for Online Data Mixing</a></h5>
+											<p class="pub-authors"><b>Simin Fan</b>, David Grangier, Pierre Ablin</p>
+											<p class="pub-meta"><span class="badge badge--pre">Preprint 2024</span><a class="pub-link" href="https://arxiv.org/abs/2410.02498" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i>arXiv</a></p>
+										</div>
+									</li>
+									<li class="pub" id="pub-doge">
+										<a class="pub-thumb" href="https://arxiv.org/abs/2310.15393" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/pubs/doge-icml.png" alt="" loading="lazy" /></a>
+										<div class="pub-body">
+											<h5 class="pub-title"><a href="https://arxiv.org/abs/2310.15393" target="_blank" rel="noopener">DOGE: Domain Reweighting with Generalization Estimation</a></h5>
+											<p class="pub-authors"><b>Simin Fan</b>, Matteo Pagliardini, Martin Jaggi</p>
+											<p class="pub-meta"><span class="badge badge--venue">ICML 2024</span><a class="pub-link" href="https://arxiv.org/abs/2310.15393" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i>arXiv</a></p>
+										</div>
+									</li>
+								</ul>
+							</section>
 
-					</div>
+							<!-- 02 · Data selection -->
+							<section class="cat" id="data-selection">
+								<header class="cat-head">
+									<span class="cat-num" aria-hidden="true">02</span>
+									<div>
+										<h4>Data Selection, Attribution &amp; Curriculum</h4>
+										<p>Which examples matter, and when? Sample-level selection, influence estimation and curriculum design for efficient pretraining.</p>
+									</div>
+								</header>
+								<ul class="pubs">
+									<li class="pub" id="pub-daisy">
+										<a class="pub-thumb pub-thumb--ph" href="https://arxiv.org/abs/2611.32294" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">DAiSy</a>
+										<div class="pub-body">
+											<h5 class="pub-title"><a href="https://arxiv.org/abs/2611.32294" target="_blank" rel="noopener">DAiSy: Online Data Selection by Adaptive Utility Estimation for LLM Pretraining</a></h5>
+											<p class="pub-authors"><b>Simin Fan</b>, Martin Jaggi</p>
+											<p class="pub-meta"><span class="badge badge--pre">Preprint 2026</span><a class="pub-link" href="https://arxiv.org/abs/2611.32294" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i>arXiv</a></p>
+										</div>
+									</li>
+									<li class="pub" id="pub-optiselect">
+										<a class="pub-thumb pub-thumb--ph" href="https://arxiv.org/abs/2610.03432" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">OptiSelect</a>
+										<div class="pub-body">
+											<h5 class="pub-title"><a href="https://arxiv.org/abs/2610.03432" target="_blank" rel="noopener">OptiSelect: How does the Optimizer Shape Data Curriculum?</a></h5>
+											<p class="pub-authors"><b>Simin Fan</b>, Alireza Abdollahpoorrostam, Martin Jaggi</p>
+											<p class="pub-meta"><span class="badge badge--pre">In submission</span><a class="pub-link" href="https://arxiv.org/abs/2610.03432" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i>arXiv</a></p>
+										</div>
+									</li>
+									<li class="pub">
+										<a class="pub-thumb" href="https://arxiv.org/abs/2410.05090" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/pubs/2024-hyperinf-2.jpg" alt="" loading="lazy" /></a>
+										<div class="pub-body">
+											<h5 class="pub-title"><a href="https://arxiv.org/abs/2410.05090" target="_blank" rel="noopener">HyperINF: Unleashing the HyperPower of the Schulz's Method for Data Influence Estimation</a></h5>
+											<p class="pub-authors">Xinyu Zhou*, <b>Simin Fan*</b>, Martin Jaggi</p>
+											<p class="pub-meta"><span class="badge badge--venue">COLM 2025</span><span class="badge badge--venue">DMLR @ ICML 2024</span><a class="pub-link" href="https://arxiv.org/abs/2410.05090" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i>arXiv</a></p>
+										</div>
+									</li>
+									<li class="pub">
+										<a class="pub-thumb" href="https://arxiv.org/abs/2310.15389" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/pubs/2023-irreducible_curriculum.jpg" alt="" loading="lazy" /></a>
+										<div class="pub-body">
+											<h5 class="pub-title"><a href="https://arxiv.org/abs/2310.15389" target="_blank" rel="noopener">Irreducible Curriculum for Language Model Pretraining</a></h5>
+											<p class="pub-authors"><b>Simin Fan</b>, Martin Jaggi</p>
+											<p class="pub-meta"><span class="badge badge--venue">ATTRIB @ NeurIPS 2023</span><a class="pub-link" href="https://arxiv.org/abs/2310.15389" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i>arXiv</a></p>
+										</div>
+									</li>
+								</ul>
+							</section>
 
-				<!-- Footer -->
-					<div id="footer">
-						<ul class="copyright">
-							<li>&copy; simin.fan@epfl.ch</li><li>Design: <a>Olivia| Simin Fan</a></li>
-						</ul>
-					</div>
+							<!-- 03 · Training dynamics -->
+							<section class="cat" id="training-dynamics">
+								<header class="cat-head">
+									<span class="cat-num" aria-hidden="true">03</span>
+									<div>
+										<h4>Optimization, Training Dynamics &amp; Generalization</h4>
+										<p>How foundation models learn: grokking, knowledge transfer from pretraining, and the geometry of optimization in sparse and generative models.</p>
+									</div>
+								</header>
+								<ul class="pubs">
+									<li class="pub">
+										<div class="pub-thumb pub-thumb--ph" aria-hidden="true">Square-Root Gradient Routing</div>
+										<div class="pub-body">
+											<h5 class="pub-title">Square-Root Gradient Routing: Geometrical Understanding of Router Optimization in Sparse MoEs</h5>
+											<p class="pub-authors"><b>Simin Fan</b>, Mihalis Yannakakis, Dimitris Paparas, Sergei Vassilvitskii</p>
+											<p class="pub-meta"><span class="badge badge--pre">In submission</span></p>
+										</div>
+									</li>
+									<li class="pub">
+										<a class="pub-thumb pub-thumb--ph" href="https://arxiv.org/abs/2609.32665" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">Timestep Weighting</a>
+										<div class="pub-body">
+											<h5 class="pub-title"><a href="https://arxiv.org/abs/2609.32665" target="_blank" rel="noopener">Timestep Weighting: A Hidden Key to Effective ELBO-Based Flow-Matching RL</a></h5>
+											<p class="pub-authors">Qinwei Ma, Jingzhe Shi, <b>Simin Fan</b>, Ling Li, Alex Lamb</p>
+											<p class="pub-meta"><span class="badge badge--pre">In submission</span><a class="pub-link" href="https://arxiv.org/abs/2609.32665" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i>arXiv</a></p>
+										</div>
+									</li>
+									<li class="pub">
+										<a class="pub-thumb pub-thumb--ph" href="https://arxiv.org/abs/2602.11217" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">The Magic Correlations</a>
+										<div class="pub-body">
+											<h5 class="pub-title"><a href="https://arxiv.org/abs/2602.11217" target="_blank" rel="noopener">The Magic Correlations: Understanding Knowledge Transfer from Pretraining to Supervised Fine-Tuning</a></h5>
+											<p class="pub-authors"><b>Simin Fan</b>, Dimitris Paparas, Natasha Noy, Binbin Xiong, Noveen Sachdeva, Berivan Isik</p>
+											<p class="pub-meta"><span class="badge badge--venue">CAO @ ICLR 2026</span><a class="pub-link" href="https://arxiv.org/abs/2602.11217" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i>arXiv</a></p>
+										</div>
+									</li>
+									<li class="pub">
+										<a class="pub-thumb" href="https://arxiv.org/abs/2504.17243" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/pubs/2025-neuralgrok.png" alt="" loading="lazy" /></a>
+										<div class="pub-body">
+											<h5 class="pub-title"><a href="https://arxiv.org/abs/2504.17243" target="_blank" rel="noopener">NeuralGrok: Accelerate Grokking by Neural Gradient Transformation</a></h5>
+											<p class="pub-authors">Xinyu Zhou*, <b>Simin Fan*</b>, Martin Jaggi, Jie Fu</p>
+											<p class="pub-meta"><span class="badge badge--pre">Preprint 2025</span><a class="pub-link" href="https://arxiv.org/abs/2504.17243" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i>arXiv</a></p>
+										</div>
+									</li>
+									<li class="pub">
+										<a class="pub-thumb pub-thumb--ph" href="https://arxiv.org/abs/2405.19454" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">Deep Grokking</a>
+										<div class="pub-body">
+											<h5 class="pub-title"><a href="https://arxiv.org/abs/2405.19454" target="_blank" rel="noopener">Deep Grokking: Would Deep Neural Networks Generalize Better?</a></h5>
+											<p class="pub-authors"><b>Simin Fan</b>, Razvan Pascanu, Martin Jaggi</p>
+											<p class="pub-meta"><span class="badge badge--pre">Preprint 2024</span><a class="pub-link" href="https://arxiv.org/abs/2405.19454" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i>arXiv</a></p>
+										</div>
+									</li>
+								</ul>
+							</section>
 
-			</div>
+							<!-- 04 · Foundation models -->
+							<section class="cat" id="foundation-models">
+								<header class="cat-head">
+									<span class="cat-num" aria-hidden="true">04</span>
+									<div>
+										<h4>Foundation Models for Science &amp; Society</h4>
+										<p>Building and applying large models beyond benchmarks: open multilingual LLMs, medicine and biology.</p>
+									</div>
+								</header>
+								<ul class="pubs">
+									<li class="pub">
+										<a class="pub-thumb pub-thumb--ph" href="https://arxiv.org/abs/2509.14233" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">Apertus</a>
+										<div class="pub-body">
+											<h5 class="pub-title"><a href="https://arxiv.org/abs/2509.14233" target="_blank" rel="noopener">Apertus: Democratizing Open and Compliant LLMs for Global Language Environments</a></h5>
+											<p class="pub-authors">Apertus Team</p>
+											<p class="pub-meta"><span class="badge badge--venue">ACL 2026</span><a class="pub-link" href="https://arxiv.org/abs/2509.14233" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i>arXiv</a></p>
+										</div>
+									</li>
+									<li class="pub">
+										<a class="pub-thumb" href="https://arxiv.org/abs/2311.16079" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/pubs/2024-meditron.png" alt="" loading="lazy" /></a>
+										<div class="pub-body">
+											<h5 class="pub-title"><a href="https://arxiv.org/abs/2311.16079" target="_blank" rel="noopener">MEDITRON-70B: Scaling Medical Pretraining for Large Language Models</a></h5>
+											<p class="pub-authors">Zeming Chen, Alejandro Hernández Cano, ..., <b>Simin Fan</b>, ..., Mary-Anne Hartley, Martin Jaggi, Antoine Bosselut</p>
+											<p class="pub-meta"><span class="badge badge--pre">Preprint 2024</span><a class="pub-link" href="https://arxiv.org/abs/2311.16079" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i>arXiv</a></p>
+										</div>
+									</li>
+									<li class="pub">
+										<a class="pub-thumb" href="https://doi.org/10.1038/s41586-023-06693-2" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/p03.png" alt="" loading="lazy" /></a>
+										<div class="pub-body">
+											<h5 class="pub-title"><a href="https://doi.org/10.1038/s41586-023-06693-2" target="_blank" rel="noopener">Genetic Risk Converges on Regulatory Networks Mediating Early Type-2 Diabetes</a></h5>
+											<p class="pub-authors pub-authors--long">Walker JT, Saunders DC, Rai V, Dai C, Orchard P, Hopkirk AL, Reihsmann CV, Tao Y, <b>Fan S</b>, Shrestha S, Varshney A, Wright JJ, Pettway YD, Ventresca C, Agarwala S, Aramandla R, Poffenberger G, Jenkins R, Hart NJ, Greiner DL, Shultz LD, Bottino R, Liu J, Parker SC, Powers AC, Brissova M</p>
+											<p class="pub-meta"><span class="badge badge--venue">Nature 2023</span><a class="pub-link" href="https://doi.org/10.1038/s41586-023-06693-2" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i>Paper</a><a class="pub-link" href="https://hackmd.io/@Olivia-fsm/SJeateIPF" target="_blank" rel="noopener"><i class="fas fa-pen-nib" aria-hidden="true"></i>Project notes</a></p>
+										</div>
+									</li>
+								</ul>
+							</section>
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+							<!-- 05 · NLP for education -->
+							<section class="cat" id="nlp-education">
+								<header class="cat-head">
+									<span class="cat-num" aria-hidden="true">05</span>
+									<div>
+										<h4>NLP for Education &amp; Earlier Projects</h4>
+										<p>Earlier work on human-AI collaboration and applied NLP, from educational question generation to historical document analysis.</p>
+									</div>
+								</header>
+								<ul class="pubs">
+									<li class="pub">
+										<a class="pub-thumb" href="https://dl.acm.org/doi/10.1145/3544548.3580957" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/p02.png" alt="" loading="lazy" /></a>
+										<div class="pub-body">
+											<h5 class="pub-title"><a href="https://dl.acm.org/doi/10.1145/3544548.3580957" target="_blank" rel="noopener">ReadingQuizMaker: A Human-NLP Collaborative System that Supports Instructors to Design High-Quality Reading Quiz Questions</a></h5>
+											<p class="pub-authors">Xinyi Lu, <b>Simin Fan</b>, Jessica Houghton, Lu Wang, Xu Wang</p>
+											<p class="pub-meta"><span class="badge badge--venue">CHI 2023</span><span class="badge badge--award"><i class="fas fa-award" aria-hidden="true"></i>Best Paper Nomination</span><a class="pub-link" href="https://dl.acm.org/doi/10.1145/3544548.3580957" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i>Paper</a></p>
+										</div>
+									</li>
+									<li class="pub">
+										<a class="pub-thumb" href="https://aclanthology.org/2022.naacl-main.22/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/p01.png" alt="" loading="lazy" /></a>
+										<div class="pub-body">
+											<h5 class="pub-title"><a href="https://aclanthology.org/2022.naacl-main.22/" target="_blank" rel="noopener">Towards Process-Oriented, Modular, and Versatile Question Generation that Meets Educational Needs</a></h5>
+											<p class="pub-authors">Xu Wang, <b>Simin Fan</b>, Jessica Houghton, Lu Wang</p>
+											<p class="pub-meta"><span class="badge badge--venue">NAACL 2022</span><a class="pub-link" href="https://aclanthology.org/2022.naacl-main.22/" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i>Paper</a></p>
+										</div>
+									</li>
+									<li class="pub">
+										<a class="pub-thumb" href="https://hackmd.io/@Olivia-fsm/ByhpGVIvt" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/p04.png" alt="" loading="lazy" /></a>
+										<div class="pub-body">
+											<h5 class="pub-title"><a href="https://hackmd.io/@Olivia-fsm/ByhpGVIvt" target="_blank" rel="noopener">Historical OCR Text Quality Analysis and Post-correction</a></h5>
+											<p class="pub-authors">Instructor: Prof. <a href="https://midas.umich.edu/faculty-member/sindhu-kutty/" target="_blank" rel="noopener">Sindhu Kutty</a> (UMICH) · Sponsors: Dr. John Dillon, Dr. Dan Hepp (ProQuest)</p>
+											<p class="pub-meta"><span class="badge badge--pre">Multi-disciplinary Project with ProQuest, 2022</span><a class="pub-link" href="https://hackmd.io/@Olivia-fsm/ByhpGVIvt" target="_blank" rel="noopener"><i class="fas fa-pen-nib" aria-hidden="true"></i>Project notes</a></p>
+										</div>
+									</li>
+								</ul>
+							</section>
+						</article>
+
+					<!-- Blog -->
+						<article id="blog" class="panel" data-title="Blog · Olivia Simin Fan">
+							<header class="panel-head">
+								<h2>Blog <span aria-hidden="true">📝</span></h2>
+							</header>
+							<ul class="posts">
+								<li>
+									<a class="post" href="https://medium.com/@oliviaaa_36615/olivia-reading-notes-decision-transformer-reinforcement-learning-via-sequence-modeling-8db579a53fdd" target="_blank" rel="noopener">
+										<time datetime="2022-02">February 2022</time>
+										<span class="post-title">Decision Transformer: Reinforcement Learning via Sequence Modeling</span>
+										<span class="post-sub">Reading notes on how transformers can revolutionize reinforcement learning</span>
+										<i class="fas fa-arrow-right" aria-hidden="true"></i>
+									</a>
+								</li>
+							</ul>
+							<p class="panel-foot"><a class="btn" href="https://medium.com/@oliviaaa_36615" target="_blank" rel="noopener"><i class="fab fa-medium" aria-hidden="true"></i>All posts on Medium</a></p>
+						</article>
+
+					<!-- Photography -->
+						<article id="photography" class="panel" data-title="Photography · Olivia Simin Fan">
+							<header class="panel-head">
+								<h2>Photography <span aria-hidden="true">📷</span></h2>
+								<p class="lede">A few of my favourite shots, collected by place. Pick an album to open it.</p>
+							</header>
+
+							<!--
+								Photos are folded into one album per place. Each album has a cover in <nav class="albums">
+								and a <section class="place"> that stays hidden until its cover is clicked (the cover links
+								to the section id). To add a photo, put the full-size file in images/photos/PLACE/ and an
+								800px-wide copy with the same name in images/photos/PLACE/thumbs/, then paste into the
+								album's <ul class="gallery">:
+
+								<li class="shot">
+									<a class="shot-frame" href="images/photos/PLACE/FILE.jpg" target="_blank" rel="noopener"><img src="images/photos/PLACE/thumbs/FILE.jpg" width="800" height="600" alt="What the photo shows" loading="lazy" /></a>
+								</li>
+
+								width / height are the thumbnail's pixel size (they reserve its space while it loads).
+								Optional caption lines after the </a>: <p class="shot-title">Title</p> and <p class="shot-meta">Spot · Year</p>.
+								Update the photo count on the album cover and in the place header. For a new place, copy a
+								cover (<a class="album">) and a whole <section class="place">, and give both the same id.
+								A cover is cropped to its frame; style="object-position: 50% 66%" on its <img> moves the crop
+								(0% = top of the photo, 100% = bottom).
+							-->
+
+							<!-- Album covers -->
+							<nav class="albums" aria-label="Photo albums">
+								<a class="album" href="#photos-california">
+									<img src="images/photos/california/thumbs/02-rocky-coast.jpg" width="800" height="600" alt="" />
+									<span class="album-label"><span class="album-name">California, U.S.</span><span class="album-count">6 photos</span></span>
+								</a>
+								<a class="album" href="#photos-lausanne">
+									<img src="images/photos/lausanne/thumbs/01-lake-sunset-birds.jpg" width="800" height="599" alt="" />
+									<span class="album-label"><span class="album-name">Lausanne, Switzerland</span><span class="album-count">19 photos</span></span>
+								</a>
+								<a class="album" href="#photos-barcelona">
+									<img src="images/photos/barcelona/thumbs/02-rooftop-chimneys.jpg" width="800" height="568" alt="" />
+									<span class="album-label"><span class="album-name">Barcelona, Spain</span><span class="album-count">5 photos</span></span>
+								</a>
+								<a class="album" href="#photos-paris">
+									<img src="images/photos/paris/thumbs/04-skyline-eiffel.jpg" width="800" height="599" alt="" />
+									<span class="album-label"><span class="album-name">Paris, France</span><span class="album-count">6 photos</span></span>
+								</a>
+								<a class="album" href="#photos-bangkok">
+									<img src="images/photos/bangkok/thumbs/02-wat-arun-dusk.jpg" width="800" height="533" alt="" />
+									<span class="album-label"><span class="album-name">Bangkok, Thailand</span><span class="album-count">4 photos</span></span>
+								</a>
+								<a class="album" href="#photos-florence">
+									<img src="images/photos/florence/thumbs/07-ponte-vecchio.jpg" width="800" height="1160" alt="" style="object-position: 50% 66%" />
+									<span class="album-label"><span class="album-name">Florence, Italy</span><span class="album-count">8 photos</span></span>
+								</a>
+								<a class="album" href="#photos-copenhagen">
+									<img src="images/photos/copenhagen/thumbs/01-sunset-spire.jpg" width="800" height="600" alt="" />
+									<span class="album-label"><span class="album-name">Copenhagen, Denmark</span><span class="album-count">9 photos</span></span>
+								</a>
+							</nav>
+
+							<!-- California -->
+							<section class="place" id="photos-california">
+								<header class="place-head">
+									<h3><i class="fas fa-map-marker-alt" aria-hidden="true"></i>California, U.S.</h3>
+									<span class="place-count">6 photos</span>
+									<a class="text-link place-close" href="#photography">Close album <i class="fas fa-times" aria-hidden="true"></i></a>
+								</header>
+								<ul class="gallery">
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/california/01-pier-seagull.jpg" target="_blank" rel="noopener"><img src="images/photos/california/thumbs/01-pier-seagull.jpg" width="800" height="600" alt="A seagull standing on a pier railing, with two sailboats moored on calm grey-blue water behind it" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/california/05-picket-fence-web.jpg" target="_blank" rel="noopener"><img src="images/photos/california/thumbs/05-picket-fence-web.jpg" width="800" height="1067" alt="Close-up of a white picket fence in low sun, with a dewy spider web between two pickets" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/california/02-rocky-coast.jpg" target="_blank" rel="noopener"><img src="images/photos/california/thumbs/02-rocky-coast.jpg" width="800" height="600" alt="Waves breaking against sea stacks in a rocky cove under a blue sky" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/california/06-sutro-tower-fog.jpg" target="_blank" rel="noopener"><img src="images/photos/california/thumbs/06-sutro-tower-fog.jpg" width="800" height="1056" alt="Sutro Tower rising above a band of fog over hillside houses in San Francisco, framed by a palm frond" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/california/03-bread-clip-ocean.jpg" target="_blank" rel="noopener"><img src="images/photos/california/thumbs/03-bread-clip-ocean.jpg" width="800" height="600" alt="A hand holding a small blue bread clip up against a hazy blue ocean and coastal cliffs" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/california/04-blue-water-rocks.jpg" target="_blank" rel="noopener"><img src="images/photos/california/thumbs/04-blue-water-rocks.jpg" width="800" height="600" alt="Deep blue sea seen from above, with white surf around dark rocks" loading="lazy" /></a>
+									</li>
+								</ul>
+							</section>
+
+							<!-- Lausanne -->
+							<section class="place" id="photos-lausanne">
+								<header class="place-head">
+									<h3><i class="fas fa-map-marker-alt" aria-hidden="true"></i>Lausanne, Switzerland</h3>
+									<span class="place-count">19 photos</span>
+									<a class="text-link place-close" href="#photography">Close album <i class="fas fa-times" aria-hidden="true"></i></a>
+								</header>
+								<ul class="gallery">
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/lausanne/01-lake-sunset-birds.jpg" target="_blank" rel="noopener"><img src="images/photos/lausanne/thumbs/01-lake-sunset-birds.jpg" width="800" height="599" alt="Birds in flight over a lake at sunset, with a person standing at the water's edge beside two swans and hazy mountains behind" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/lausanne/02-autumn-street-lamp.jpg" target="_blank" rel="noopener"><img src="images/photos/lausanne/thumbs/02-autumn-street-lamp.jpg" width="800" height="1067" alt="Golden autumn leaves lit by a street lamp at dusk along an empty road" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/lausanne/12-alpine-valley.jpg" target="_blank" rel="noopener"><img src="images/photos/lausanne/thumbs/12-alpine-valley.jpg" width="800" height="599" alt="View from a high summit over green alpine valleys and rocky ridges under a clear blue sky" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/lausanne/15-roses-fountain.jpg" target="_blank" rel="noopener"><img src="images/photos/lausanne/thumbs/15-roses-fountain.jpg" width="800" height="459" alt="A carpet of pink, red, white and yellow roses floating in a stone fountain" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/lausanne/16-terrace-through-window.jpg" target="_blank" rel="noopener"><img src="images/photos/lausanne/thumbs/16-terrace-through-window.jpg" width="800" height="1107" alt="Three people dining on a terrace at dusk, seen through a restaurant window with coloured string lights and apartment blocks behind" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/lausanne/08-marina-sunset.jpg" target="_blank" rel="noopener"><img src="images/photos/lausanne/thumbs/08-marina-sunset.jpg" width="800" height="599" alt="Sailboat masts in a marina reflected in still water at sunset" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/lausanne/06-calves-meadow.jpg" target="_blank" rel="noopener"><img src="images/photos/lausanne/thumbs/06-calves-meadow.jpg" width="800" height="550" alt="Brown-and-white calves resting in a green meadow in front of a dark forest" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/lausanne/07-pier-silhouette.jpg" target="_blank" rel="noopener"><img src="images/photos/lausanne/thumbs/07-pier-silhouette.jpg" width="800" height="1067" alt="Silhouette of a person on a pier as sun rays break through heavy clouds over the lake" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/lausanne/03-snowy-alps-sun.jpg" target="_blank" rel="noopener"><img src="images/photos/lausanne/thumbs/03-snowy-alps-sun.jpg" width="800" height="599" alt="Snow-covered alpine peaks under a bright sun in a deep blue sky" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/lausanne/14-cormorants-scope.jpg" target="_blank" rel="noopener"><img src="images/photos/lausanne/thumbs/14-cormorants-scope.jpg" width="800" height="600" alt="Cormorants perched on posts in the lake, seen through a spotting scope" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/lausanne/19-kite-beach.jpg" target="_blank" rel="noopener"><img src="images/photos/lausanne/thumbs/19-kite-beach.jpg" width="800" height="1097" alt="A kite flying high over the lake beach, with an adult and child holding the line and another child playing in the sand" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/lausanne/10-skis-in-clouds.jpg" target="_blank" rel="noopener"><img src="images/photos/lausanne/thumbs/10-skis-in-clouds.jpg" width="800" height="600" alt="A pair of skis and poles standing on a snowy slope, with mountains wrapped in cloud behind" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/lausanne/11-lake-rocks-alps.jpg" target="_blank" rel="noopener"><img src="images/photos/lausanne/thumbs/11-lake-rocks-alps.jpg" width="800" height="599" alt="Two people sitting on rocks by the lake, looking towards snow-dusted mountains under big clouds" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/lausanne/04-dusk-crescent-moon.jpg" target="_blank" rel="noopener"><img src="images/photos/lausanne/thumbs/04-dusk-crescent-moon.jpg" width="800" height="506" alt="A crescent moon in a blue and orange dusk sky above the silhouettes of low buildings" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/lausanne/13-coco-drink-marina.jpg" target="_blank" rel="noopener"><img src="images/photos/lausanne/thumbs/13-coco-drink-marina.jpg" width="800" height="1066" alt="A hand holding up a carton of coconut water in front of a marina and a hazy mountain" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/lausanne/17-glacier-sun.jpg" target="_blank" rel="noopener"><img src="images/photos/lausanne/thumbs/17-glacier-sun.jpg" width="800" height="599" alt="A glacier and dark rocky slopes under a starburst sun, with a band of cloud over the ridge" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/lausanne/18-lake-panorama.jpg" target="_blank" rel="noopener"><img src="images/photos/lausanne/thumbs/18-lake-panorama.jpg" width="800" height="388" alt="Wide view of the lake under puffy clouds, with birds over a shallow inlet and mountains on the far shore" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/lausanne/09-willow-lakeshore.jpg" target="_blank" rel="noopener"><img src="images/photos/lausanne/thumbs/09-willow-lakeshore.jpg" width="800" height="608" alt="Two children at the lake's edge seen from under a weeping willow, with a bicycle and a chair in the shade" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/lausanne/05-love-locks.jpg" target="_blank" rel="noopener"><img src="images/photos/lausanne/thumbs/05-love-locks.jpg" width="800" height="600" alt="Love locks on a railing above the water, one of them heart-shaped" loading="lazy" /></a>
+									</li>
+								</ul>
+							</section>
+
+							<!-- Barcelona -->
+							<section class="place" id="photos-barcelona">
+								<header class="place-head">
+									<h3><i class="fas fa-map-marker-alt" aria-hidden="true"></i>Barcelona, Spain</h3>
+									<span class="place-count">5 photos</span>
+									<a class="text-link place-close" href="#photography">Close album <i class="fas fa-times" aria-hidden="true"></i></a>
+								</header>
+								<ul class="gallery">
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/barcelona/01-courtyard-skyward.jpg" target="_blank" rel="noopener"><img src="images/photos/barcelona/thumbs/01-courtyard-skyward.jpg" width="800" height="1067" alt="Looking up from a courtyard at undulating facades painted in blue and ochre, open to the sky" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/barcelona/02-rooftop-chimneys.jpg" target="_blank" rel="noopener"><img src="images/photos/barcelona/thumbs/02-rooftop-chimneys.jpg" width="800" height="568" alt="Sculpted rooftop chimneys shaped like helmeted figures, glowing orange against a blue sky" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/barcelona/03-angel-stained-glass.jpg" target="_blank" rel="noopener"><img src="images/photos/barcelona/thumbs/03-angel-stained-glass.jpg" width="800" height="835" alt="A white angel sculpture in front of glowing red and yellow stained-glass windows" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/barcelona/04-rooftop-sunset.jpg" target="_blank" rel="noopener"><img src="images/photos/barcelona/thumbs/04-rooftop-sunset.jpg" width="800" height="600" alt="Two people talking on a mosaic-covered rooftop at sunset, with lens flare across the frame" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/barcelona/05-beach-sunset.jpg" target="_blank" rel="noopener"><img src="images/photos/barcelona/thumbs/05-beach-sunset.jpg" width="800" height="1067" alt="The sun setting between apartment blocks behind a city beach, with people walking and sitting on the sand" loading="lazy" /></a>
+									</li>
+								</ul>
+							</section>
+
+							<!-- Paris -->
+							<section class="place" id="photos-paris">
+								<header class="place-head">
+									<h3><i class="fas fa-map-marker-alt" aria-hidden="true"></i>Paris, France</h3>
+									<span class="place-count">6 photos</span>
+									<a class="text-link place-close" href="#photography">Close album <i class="fas fa-times" aria-hidden="true"></i></a>
+								</header>
+								<ul class="gallery">
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/paris/01-eiffel-dusk.jpg" target="_blank" rel="noopener"><img src="images/photos/paris/thumbs/01-eiffel-dusk.jpg" width="800" height="695" alt="The Eiffel Tower lit in gold at dusk, carrying the Olympic rings, with a crowd in the foreground under a dark blue sky" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/paris/02-street-fountain.jpg" target="_blank" rel="noopener"><img src="images/photos/paris/thumbs/02-street-fountain.jpg" width="800" height="878" alt="A backlit street scene with a fountain, passing cars and a person walking by" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/paris/03-balloon-blue-sky.jpg" target="_blank" rel="noopener"><img src="images/photos/paris/thumbs/03-balloon-blue-sky.jpg" width="800" height="1067" alt="A white tethered balloon in a clear blue sky, seen from under a leafy tree" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/paris/04-skyline-eiffel.jpg" target="_blank" rel="noopener"><img src="images/photos/paris/thumbs/04-skyline-eiffel.jpg" width="800" height="599" alt="The Paris skyline under puffy clouds, with the Eiffel Tower on the right and the Seine below" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/paris/05-rainbow-fields.jpg" target="_blank" rel="noopener"><img src="images/photos/paris/thumbs/05-rainbow-fields.jpg" width="800" height="600" alt="A rainbow over green fields and wooded hills, seen through a train window" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/paris/06-eiffel-silhouette.jpg" target="_blank" rel="noopener"><img src="images/photos/paris/thumbs/06-eiffel-silhouette.jpg" width="800" height="1067" alt="The Eiffel Tower and a horse statue in silhouette against a bright cloudy sky" loading="lazy" /></a>
+									</li>
+								</ul>
+							</section>
+
+							<!-- Bangkok -->
+							<section class="place" id="photos-bangkok">
+								<header class="place-head">
+									<h3><i class="fas fa-map-marker-alt" aria-hidden="true"></i>Bangkok, Thailand</h3>
+									<span class="place-count">4 photos</span>
+									<a class="text-link place-close" href="#photography">Close album <i class="fas fa-times" aria-hidden="true"></i></a>
+								</header>
+								<ul class="gallery">
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/bangkok/01-fireworks-bursts.jpg" target="_blank" rel="noopener"><img src="images/photos/bangkok/thumbs/01-fireworks-bursts.jpg" width="800" height="1066" alt="Golden fireworks bursting behind a telecom tower and high-rise buildings at night" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/bangkok/02-wat-arun-dusk.jpg" target="_blank" rel="noopener"><img src="images/photos/bangkok/thumbs/02-wat-arun-dusk.jpg" width="800" height="533" alt="The illuminated spires of Wat Arun at dusk across the river, against an orange and blue sky" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/bangkok/03-skyline-twilight.jpg" target="_blank" rel="noopener"><img src="images/photos/bangkok/thumbs/03-skyline-twilight.jpg" width="800" height="484" alt="City skyline at twilight with an orange horizon, a lit avenue running into the distance and buildings spelling 2025 in lights" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/bangkok/04-fireworks-smoke.jpg" target="_blank" rel="noopener"><img src="images/photos/bangkok/thumbs/04-fireworks-smoke.jpg" width="800" height="1067" alt="Firework trails and drifting smoke around a telecom tower and high-rise buildings at night" loading="lazy" /></a>
+									</li>
+								</ul>
+							</section>
+
+							<!-- Florence -->
+							<section class="place" id="photos-florence">
+								<header class="place-head">
+									<h3><i class="fas fa-map-marker-alt" aria-hidden="true"></i>Florence, Italy</h3>
+									<span class="place-count">8 photos</span>
+									<a class="text-link place-close" href="#photography">Close album <i class="fas fa-times" aria-hidden="true"></i></a>
+								</header>
+								<ul class="gallery">
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/florence/01-duomo-exterior.jpg" target="_blank" rel="noopener"><img src="images/photos/florence/thumbs/01-duomo-exterior.jpg" width="800" height="1067" alt="Florence Cathedral's dome and patterned marble walls seen from below, with the sun flaring at its edge against a blue sky" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/florence/02-bust-behind-window.jpg" target="_blank" rel="noopener"><img src="images/photos/florence/thumbs/02-bust-behind-window.jpg" width="800" height="922" alt="A classical bust glimpsed behind a weathered window, lit against deep shadow" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/florence/03-duomo-interior.jpg" target="_blank" rel="noopener"><img src="images/photos/florence/thumbs/03-duomo-interior.jpg" width="800" height="1067" alt="Inside the cathedral, looking up from darkness to the frescoed dome, stained-glass windows and a lit altar" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/florence/04-pieta-silhouettes.jpg" target="_blank" rel="noopener"><img src="images/photos/florence/thumbs/04-pieta-silhouettes.jpg" width="800" height="1094" alt="Two visitors in silhouette standing before a spotlit marble pietà in a museum" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/florence/05-marble-arch-shell.jpg" target="_blank" rel="noopener"><img src="images/photos/florence/thumbs/05-marble-arch-shell.jpg" width="800" height="599" alt="Looking up through a marble arch carved with a scallop shell to another arch and blue sky" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/florence/06-sabine-sculpture.jpg" target="_blank" rel="noopener"><img src="images/photos/florence/thumbs/06-sabine-sculpture.jpg" width="800" height="1131" alt="A dramatic sculpture of three intertwined figures, seen from below under gallery lights" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/florence/07-ponte-vecchio.jpg" target="_blank" rel="noopener"><img src="images/photos/florence/thumbs/07-ponte-vecchio.jpg" width="800" height="1160" alt="The Ponte Vecchio and the Arno river in hazy afternoon sun, seen from above" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/florence/08-david.jpg" target="_blank" rel="noopener"><img src="images/photos/florence/thumbs/08-david.jpg" width="800" height="1541" alt="Michelangelo's David standing under a skylit dome, with a crowd of visitors below" loading="lazy" /></a>
+									</li>
+								</ul>
+							</section>
+
+							<!-- Copenhagen -->
+							<section class="place" id="photos-copenhagen">
+								<header class="place-head">
+									<h3><i class="fas fa-map-marker-alt" aria-hidden="true"></i>Copenhagen, Denmark</h3>
+									<span class="place-count">9 photos</span>
+									<a class="text-link place-close" href="#photography">Close album <i class="fas fa-times" aria-hidden="true"></i></a>
+								</header>
+								<ul class="gallery">
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/copenhagen/01-sunset-spire.jpg" target="_blank" rel="noopener"><img src="images/photos/copenhagen/thumbs/01-sunset-spire.jpg" width="800" height="600" alt="A church spire in silhouette against an orange sunset under dark clouds, above the city's rooftops" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/copenhagen/02-night-rooftops.jpg" target="_blank" rel="noopener"><img src="images/photos/copenhagen/thumbs/02-night-rooftops.jpg" width="800" height="1067" alt="The city at night seen through an iron railing, with a lit street below and a green church spire on the skyline" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/copenhagen/03-dusk-crescent-moon.jpg" target="_blank" rel="noopener"><img src="images/photos/copenhagen/thumbs/03-dusk-crescent-moon.jpg" width="800" height="579" alt="City skyline at dusk with a crescent moon above towers and spires" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/copenhagen/04-box-head-sculptures.jpg" target="_blank" rel="noopener"><img src="images/photos/copenhagen/thumbs/04-box-head-sculptures.jpg" width="800" height="1082" alt="Three white seated figures with cardboard boxes over their heads, lined up on plinths in a gallery" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/copenhagen/05-gallery-sea-painting.jpg" target="_blank" rel="noopener"><img src="images/photos/copenhagen/thumbs/05-gallery-sea-painting.jpg" width="800" height="603" alt="Two visitors looking at a large painting of figures standing before a stormy sea" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/copenhagen/06-gallery-abstract-painting.jpg" target="_blank" rel="noopener"><img src="images/photos/copenhagen/thumbs/06-gallery-abstract-painting.jpg" width="800" height="597" alt="Two visitors studying a colourful abstract painting in a gallery" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/copenhagen/07-observatory-telescope.jpg" target="_blank" rel="noopener"><img src="images/photos/copenhagen/thumbs/07-observatory-telescope.jpg" width="800" height="599" alt="A white telescope pointing up inside a wooden observatory dome lit in warm red" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/copenhagen/08-rainbow-street.jpg" target="_blank" rel="noopener"><img src="images/photos/copenhagen/thumbs/08-rainbow-street.jpg" width="800" height="967" alt="A rainbow arching over a wet road and two pale towers under heavy clouds" loading="lazy" /></a>
+									</li>
+									<li class="shot">
+										<a class="shot-frame" href="images/photos/copenhagen/09-coast-from-plane.jpg" target="_blank" rel="noopener"><img src="images/photos/copenhagen/thumbs/09-coast-from-plane.jpg" width="800" height="600" alt="A coastline and deep blue sea seen from an aeroplane window, with an orange engine cowling in the corner" loading="lazy" /></a>
+									</li>
+								</ul>
+							</section>
+						</article>
+
+					<!-- Contact -->
+						<article id="contact" class="panel" data-title="Contact · Olivia Simin Fan">
+							<header class="panel-head">
+								<h2>Open Brainstorm Hours <span aria-hidden="true">🥂</span></h2>
+								<p class="lede">I host open brainstorm hours for discussing <b>research ideas, career advice, or just casual conversations about ML/AI</b>. Feel free to book a 30-minute coffee chat with me! Whether you're a fellow researcher, student, or just curious about my work, I'd love to connect and exchange ideas. 💭☕</p>
+							</header>
+							<div class="actions">
+								<a class="btn btn--primary" href="https://calendly.com/oliviafan1999" target="_blank" rel="noopener"><i class="fas fa-calendar-alt" aria-hidden="true"></i>Book a meeting on Calendly</a>
+								<a class="btn" href="mailto:simin.fan@epfl.ch"><i class="fas fa-envelope" aria-hidden="true"></i>simin.fan@epfl.ch</a>
+							</div>
+
+							<!-- Calendly inline widget: the script is loaded by assets/js/main.js the first time this panel opens -->
+							<div class="calendly" id="calendly" data-url="https://calendly.com/oliviafan1999">
+								<p class="calendly-note">Loading the scheduler…</p>
+							</div>
+						</article>
+
+				</main>
+
+			<!-- Footer -->
+				<footer class="footer">
+					<p>&copy; <span id="year">2026</span> Olivia Simin Fan <span class="footer-sep" aria-hidden="true">·</span> <a href="mailto:simin.fan@epfl.ch">simin.fan@epfl.ch</a> <span class="footer-sep" aria-hidden="true">·</span> Design: Olivia | Simin Fan</p>
+				</footer>
+
+		</div>
+
+		<script src="assets/js/main.js"></script>
 
 	</body>
 </html>
