@@ -1,0 +1,171 @@
+{
+  "source": "https://scholar.google.com/citations?user=YFJJxpQAAAAJ",
+  "updated": "2026-12-04",
+  "citations": 1618,
+  "h_index": 12,
+  "i10_index": 14,
+  "papers": [
+    {
+      "title": "MEDITRON-70B: Scaling Medical Pretraining for Large Language Models",
+      "citations": 882,
+      "year": 2023,
+      "cites_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=304600633080115428,806844773064354756,14745857415408397860,13927969119982975331"
+    },
+    {
+      "title": "DoGE: Domain Reweighting with Generalization Estimation",
+      "citations": 163,
+      "year": 2023,
+      "cites_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=5797681520589461559"
+    },
+    {
+      "title": "Could ChatGPT get an engineering degree? Evaluating higher education vulnerability to AI assistants",
+      "citations": 102,
+      "year": 2024,
+      "cites_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=3487996920573851631"
+    },
+    {
+      "title": "Genetic risk converges on regulatory networks mediating early type 2 diabetes",
+      "citations": 101,
+      "year": 2023,
+      "cites_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=6518013528375611559"
+    },
+    {
+      "title": "ReadingQuizMaker: A Human-NLP Collaborative System that Supports Instructors to Design High-Quality Reading Quiz Questions",
+      "citations": 89,
+      "year": 2023,
+      "cites_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=9669095365424307734"
+    },
+    {
+      "title": "Apertus: Democratizing open and compliant llms for global language environments",
+      "citations": 84,
+      "year": 2026,
+      "cites_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=17133621641799411980"
+    },
+    {
+      "title": "Towards process-oriented, modular, and versatile question generation that meets educational needs",
+      "citations": 41,
+      "year": 2022,
+      "cites_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=12730983853626811535"
+    },
+    {
+      "title": "others. 2023. Meditron-70b: Scaling medical pretraining for large language models",
+      "citations": 25,
+      "year": null,
+      "cites_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=5829366376138814425"
+    },
+    {
+      "title": "Deep Grokking: Would Deep Neural Networks Generalize Better?",
+      "citations": 24,
+      "year": 2024,
+      "cites_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=4510422627919310792"
+    },
+    {
+      "title": "Task-adaptive pretrained language models via clustered-importance sampling",
+      "citations": 19,
+      "year": 2025,
+      "cites_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=558506757010796179"
+    },
+    {
+      "title": "Irreducible Curriculum for Language Model Pretraining",
+      "citations": 15,
+      "year": 2023,
+      "cites_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=10026281018376173153"
+    },
+    {
+      "title": "RFX6-mediated dysregulation defines human β cell dysfunction in early type 2 diabetes",
+      "citations": 13,
+      "year": 2021,
+      "cites_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=11110306583962551761"
+    },
+    {
+      "title": "HyperINF: Unleashing the HyperPower of the Schulz's Method for Data Influence Estimation",
+      "citations": 11,
+      "year": 2024,
+      "cites_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=1903514798175789168"
+    },
+    {
+      "title": "Dynamic Gradient Alignment for Online Data Mixing",
+      "citations": 10,
+      "year": 2024,
+      "cites_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=3634330931802832602"
+    },
+    {
+      "title": "Doge: Domain reweighting with generalization estimation, 2024",
+      "citations": 9,
+      "year": null,
+      "cites_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=12250248175672662257"
+    },
+    {
+      "title": "70B: Scaling Medical Pretraining for Large Language Models [Preprint]. arXiv. 2023 Nov 27. DOI: 10.48550",
+      "citations": 8,
+      "year": null,
+      "cites_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=14884132551039626571"
+    },
+    {
+      "title": "Grape: Optimize data mixture for group robust multi-target adaptive pretraining",
+      "citations": 8,
+      "year": 2026,
+      "cites_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=12682012813621954741"
+    },
+    {
+      "title": "MEDITRON-70B: Scaling medical pretraining for large language models. arXiv. 2023 doi: 10.48550",
+      "citations": 6,
+      "year": null,
+      "cites_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=16250023690023579191"
+    },
+    {
+      "title": "NeuralGrok: Accelerate Grokking by Neural Gradient Transformation",
+      "citations": 3,
+      "year": 2025,
+      "cites_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=5533927042885513598"
+    },
+    {
+      "title": "epfLLM Megatron-LM",
+      "citations": 3,
+      "year": 2023,
+      "cites_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=4184721348922794078,16766203406664807563"
+    },
+    {
+      "title": "OptiSelect: How does the Optimizer Shape Data Curriculum?",
+      "citations": 1,
+      "year": 2026,
+      "cites_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=15376684826385368421"
+    },
+    {
+      "title": "The Magic Correlations: Understanding Knowledge Transfer from Pretraining to Supervised Fine-Tuning",
+      "citations": 1,
+      "year": 2026,
+      "cites_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=12823299716755391644"
+    },
+    {
+      "title": "Apertus: Democratizing Open and Compliant LLMs for Global Language Environments",
+      "citations": 0,
+      "year": 2025,
+      "cites_url": ""
+    },
+    {
+      "title": "Could ChatGPT be an Engineer? Evaluating Higher Education Vulnerability to AI Assistants",
+      "citations": 0,
+      "year": null,
+      "cites_url": ""
+    },
+    {
+      "title": "DAiSy: Online Data Selection by Adaptive Utility Estimation for LLM Pretraining",
+      "citations": 0,
+      "year": 2026,
+      "cites_url": ""
+    },
+    {
+      "title": "Timestep Weighting: A Hidden Key to Effective ELBO-Based Flow-Matching RL",
+      "citations": 0,
+      "year": 2026,
+      "cites_url": ""
+    },
+    {
+      "title": "UNDERSTANDING KNOWLEDGE TRANSFER FROM PRETRAINING TO SUPERVISED FINE-TUNING",
+      "citations": 0,
+      "year": null,
+      "cites_url": ""
+    }
+  ]
+}
